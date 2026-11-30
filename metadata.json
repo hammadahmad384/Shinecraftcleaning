@@ -1,0 +1,10 @@
+{
+  "name": "ShineCraft",
+  "description": "ShineCraft — A Cleaner Space. A Brighter Life. Professional residential, commercial, end-of-lease, carpet, and upholstery cleaning services across Melbourne, Victoria.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
