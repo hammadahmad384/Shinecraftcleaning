@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { ShineCraftLogo } from './ShineCraftLogo';
+import { SearchModal } from './SearchModal';
 import { useSite } from '../context/SiteContext';
 import { isNavRouteActive, MOBILE_NAV_LINKS } from '../utils/navigationLinks';
 
@@ -12,6 +13,7 @@ export function Navbar() {
   const location = useLocation();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,9 +27,21 @@ export function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
+    setSearchOpen(false);
   }, [location.pathname]);
 
-  // Lock body scroll and listen for Escape while mobile drawer is open
+  // Global Cmd+K / Ctrl+K shortcut listener and mobile drawer ESC lock
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   useEffect(() => {
     if (!mobileOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -258,8 +272,21 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Zone 3: Single Primary Action + Mobile Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Search Button + Primary Action + Mobile Trigger */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              aria-label="Search site (Cmd+K)"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-brand/5 border border-brand/10 text-brand text-xs font-semibold hover:bg-brand/10 active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
+            >
+              <Search className="w-4 h-4 text-brand/70" aria-hidden="true" />
+              <span className="hidden sm:inline">Search</span>
+              <kbd className="hidden md:inline-block px-1.5 py-0.5 rounded bg-brand/10 font-mono text-[10px] text-brand/60">
+                ⌘K
+              </kbd>
+            </button>
+
             <Link
               to="/request-a-quote"
               className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-brand text-[#F8FAFC] text-sm font-semibold hover:bg-brand-surface active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0"
@@ -280,6 +307,8 @@ export function Navbar() {
         </div>
       </header>
       {mobileDrawer}
+      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
+
