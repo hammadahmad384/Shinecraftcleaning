@@ -5,7 +5,7 @@ import { SeoHead } from '../components/SeoHead';
 import { SafeImage } from '../components/SafeImage';
 import { useSite } from '../context/SiteContext';
 import { formatAud } from '../utils/validation';
-import { HERO_INTERIOR_IMAGE } from '../data/melbourneSeed';
+import { HERO_INTERIOR_IMAGE } from '../data/imageAssets';
 
 export function AboutPage() {
   const { businessSettings } = useSite();

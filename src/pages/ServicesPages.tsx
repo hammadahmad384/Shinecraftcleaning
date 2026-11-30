@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronDown, ChevronRight, Search, X } from 'lucide-
 import { useSite } from '../context/SiteContext';
 import { SeoHead } from '../components/SeoHead';
 import { SafeImage } from '../components/SafeImage';
-import { COMMERCIAL_OFFICE_IMAGE, HERO_INTERIOR_IMAGE } from '../data/melbourneSeed';
+import { COMMERCIAL_OFFICE_IMAGE, HERO_INTERIOR_IMAGE } from '../data/imageAssets';
 import { trackEvent } from '../utils/analytics';
 import { buildServiceKeywords, buildServiceSchemaData } from '../utils/seoHelpers';
 import {

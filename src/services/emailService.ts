@@ -2,15 +2,15 @@ import { db } from '../db/index.ts';
 import { notifications } from '../db/schema.ts';
 import { isDatabaseConfigured } from '../utils/previewFallback.ts';
 import {
-  BookingConfirmationEmailData,
-  BookingUpdateEmailData,
+  type BookingConfirmationEmailData,
+  type BookingUpdateEmailData,
   buildBookingConfirmationEmailTemplate,
   buildBookingUpdateEmailTemplate,
   buildCustomerEnquiryReceivedTemplate,
   buildNewEnquiryEmailTemplate,
   buildQuotationResponseEmailTemplate,
-  NewEnquiryEmailData,
-  QuotationResponseEmailData,
+  type NewEnquiryEmailData,
+  type QuotationResponseEmailData,
 } from './emailTemplates.ts';
 
 export type NotificationEventType =

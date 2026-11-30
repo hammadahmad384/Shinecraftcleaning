@@ -108,6 +108,7 @@ function statusBadgeClass(status: string): string {
 
 export function AdminDashboardPage() {
   const {
+    ensureAuthReady,
     authUser,
     authLoading,
     signInWithGoogle,
@@ -231,6 +232,10 @@ export function AdminDashboardPage() {
       setBusy(false);
     }
   }, [adminFetch]);
+
+  useEffect(() => {
+    ensureAuthReady();
+  }, [ensureAuthReady]);
 
   useEffect(() => {
     if (authUser) {

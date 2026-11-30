@@ -3,7 +3,7 @@ import { ArrowRight, ChevronRight, MapPin } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { SeoHead } from '../components/SeoHead';
 import { MelbourneCoverageMap } from '../components/MelbourneCoverageMap';
-import { HERO_INTERIOR_IMAGE } from '../data/melbourneSeed';
+import { HERO_INTERIOR_IMAGE } from '../data/imageAssets';
 import { buildLocationKeywords, resolveSeoCanonicalUrl, resolveSeoImageUrl } from '../utils/seoHelpers';
 
 export function LocationsIndexPage() {

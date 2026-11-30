@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import compression from 'compression';
 import express from 'express';
 import type { Request, Response } from 'express';
 import http from 'http';
@@ -62,7 +63,31 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.set('trust proxy', 1);
+app.use(compression({ threshold: 1024 }));
 app.use(express.json({ limit: '1mb' }));
+
+// Short-lived in-memory bootstrap cache invalidated on admin/review mutations
+const BOOTSTRAP_CACHE_TTL_MS = 30_000;
+let bootstrapCache: { payload: unknown; expiresAt: number } | null = null;
+
+function invalidateBootstrapCache() {
+  bootstrapCache = null;
+}
+
+app.use((req, res, next) => {
+  if (
+    req.method !== 'GET' &&
+    req.method !== 'HEAD' &&
+    (req.path.startsWith('/api/admin/') || req.path === '/api/reviews/submit')
+  ) {
+    res.on('finish', () => {
+      if (res.statusCode < 400) {
+        invalidateBootstrapCache();
+      }
+    });
+  }
+  next();
+});
 
 // Simple in-memory rate limiter for public lead submission endpoints
 const submissionWindowMs = 10 * 60 * 1000;
@@ -170,33 +195,45 @@ app.get('/api/public/bootstrap', async (_req, res) => {
     return res.json(buildStaticPreviewBootstrap({ whatsappAdminPhone }));
   }
 
+  const now = Date.now();
+  if (bootstrapCache && now < bootstrapCache.expiresAt) {
+    return res.json(bootstrapCache.payload);
+  }
+
   try {
     await ensureSeedData();
-    const [settings] = await db.select().from(businessSettings).limit(1);
-    const activeServices = await db
-      .select()
-      .from(services)
-      .where(eq(services.isActive, true))
-      .orderBy(asc(services.sortOrder), asc(services.title));
+    const [
+      settingsRows,
+      activeServices,
+      publishedLocations,
+      rules,
+      publishedReviews,
+      integrations,
+    ] = await Promise.all([
+      db.select().from(businessSettings).limit(1),
+      db
+        .select()
+        .from(services)
+        .where(eq(services.isActive, true))
+        .orderBy(asc(services.sortOrder), asc(services.title)),
+      db
+        .select()
+        .from(serviceAreas)
+        .where(eq(serviceAreas.isPublished, true))
+        .orderBy(asc(serviceAreas.suburb)),
+      db
+        .select()
+        .from(pricingRules)
+        .where(eq(pricingRules.isActive, true)),
+      db
+        .select()
+        .from(reviews)
+        .where(eq(reviews.isPublished, true))
+        .orderBy(desc(reviews.createdAt)),
+      db.select().from(integrationSettings),
+    ]);
 
-    const publishedLocations = await db
-      .select()
-      .from(serviceAreas)
-      .where(eq(serviceAreas.isPublished, true))
-      .orderBy(asc(serviceAreas.suburb));
-
-    const rules = await db
-      .select()
-      .from(pricingRules)
-      .where(eq(pricingRules.isActive, true));
-
-    const publishedReviews = await db
-      .select()
-      .from(reviews)
-      .where(eq(reviews.isPublished, true))
-      .orderBy(desc(reviews.createdAt));
-
-    const integrations = await db.select().from(integrationSettings);
+    const settings = settingsRows[0];
     const publicIntegrations: Record<string, { isEnabled: boolean; publicConfig: Record<string, string> }> = {};
     for (const item of integrations) {
       publicIntegrations[item.providerKey] = {
@@ -205,7 +242,7 @@ app.get('/api/public/bootstrap', async (_req, res) => {
       };
     }
 
-    res.json({
+    const payload = {
       storageMode: 'postgres',
       businessSettings: settings || null,
       whatsappAdminPhone,
@@ -214,7 +251,9 @@ app.get('/api/public/bootstrap', async (_req, res) => {
       pricingRules: rules,
       reviews: publishedReviews,
       integrations: publicIntegrations,
-    });
+    };
+    bootstrapCache = { payload, expiresAt: Date.now() + BOOTSTRAP_CACHE_TTL_MS };
+    res.json(payload);
   } catch (error) {
     console.warn('Public bootstrap DB unavailable, serving read-only preview fallback:', error);
     res.json(buildStaticPreviewBootstrap({ whatsappAdminPhone }));
@@ -1343,8 +1382,25 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        maxAge: '1d',
+        setHeaders(res, filePath) {
+          if (filePath.endsWith('index.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          } else if (
+            filePath.includes(`${path.sep}assets${path.sep}`) &&
+            (filePath.endsWith('.js') || filePath.endsWith('.css'))
+          ) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (/\.(?:webp|png|jpg|jpeg|svg|ico)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+          }
+        },
+      })
+    );
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

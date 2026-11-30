@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -7,8 +7,13 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
-import { ShineCraftCleanReveal } from '../components/ShineCraftCleanReveal';
 import { SeoHead } from '../components/SeoHead';
+
+const LazyShineCraftCleanReveal = lazy(() =>
+  import('../components/ShineCraftCleanReveal').then((m) => ({
+    default: m.ShineCraftCleanReveal,
+  }))
+);
 import { SafeImage } from '../components/SafeImage';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { MelbourneCoverageMap } from '../components/MelbourneCoverageMap';
@@ -17,7 +22,7 @@ import {
   COMMERCIAL_OFFICE_IMAGE,
   HERO_INTERIOR_IMAGE,
   RESIDENTIAL_KITCHEN_IMAGE,
-} from '../data/melbourneSeed';
+} from '../data/imageAssets';
 
 const HOME_FAQS = [
   {
@@ -63,6 +68,15 @@ export function HomePage() {
     priceRange: 'Quotation in AUD',
   };
 
+  const revealEnabled = businessSettings?.revealAnimationEnabled ?? true;
+  const shouldLoadReveal =
+    typeof window !== 'undefined' &&
+    revealEnabled &&
+    new URLSearchParams(window.location.search).get('autostart') !== '1' &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    (new URLSearchParams(window.location.search).get('reveal') === '1' ||
+      sessionStorage.getItem('shinecraft_reveal_done_v1') !== '1');
+
   return (
     <>
       <SeoHead
@@ -71,8 +85,12 @@ export function HomePage() {
         schemaData={localBusinessSchema}
       />
 
-      {/* Signature First-Visit 3D Dusty-Glass Clean Reveal */}
-      <ShineCraftCleanReveal enabled={businessSettings?.revealAnimationEnabled ?? true} />
+      {/* Signature First-Visit 3D Dusty-Glass Clean Reveal (code-split) */}
+      {shouldLoadReveal && (
+        <Suspense fallback={null}>
+          <LazyShineCraftCleanReveal enabled={revealEnabled} />
+        </Suspense>
+      )}
 
       {/* SECTION 1: EDITORIAL ARCHITECTURAL HERO */}
       <section className="relative bg-brand text-[#F8FAFC] overflow-hidden min-h-[540px] lg:min-h-[600px] flex items-center">
@@ -81,6 +99,7 @@ export function HomePage() {
             src={HERO_INTERIOR_IMAGE}
             alt="Sunlit modern Melbourne apartment living room cleaned by ShineCraft"
             loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover opacity-75"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#091220]/94 via-[#0F1D33]/78 to-[#0F1D33]/20" />

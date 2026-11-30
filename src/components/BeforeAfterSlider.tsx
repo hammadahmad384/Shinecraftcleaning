@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
-import { AFTER_DEMO_IMAGE, BEFORE_DEMO_IMAGE } from '../data/melbourneSeed';
+import { AFTER_DEMO_IMAGE, BEFORE_DEMO_IMAGE } from '../data/imageAssets';
 import { SafeImage } from './SafeImage';
 
 export function BeforeAfterSlider() {

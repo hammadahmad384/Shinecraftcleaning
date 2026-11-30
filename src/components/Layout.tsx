@@ -1,15 +1,28 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { AudioLines } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
-import { WhatsAppFloatingButton } from './WhatsAppFloatingButton';
-import { VoiceAgentWidget } from './VoiceAgentWidget';
+
+const LazyWhatsAppFloatingButton = lazy(() =>
+  import('./WhatsAppFloatingButton').then((m) => ({ default: m.WhatsAppFloatingButton }))
+);
+const LazyVoiceAgentWidget = lazy(() =>
+  import('./VoiceAgentWidget').then((m) => ({ default: m.VoiceAgentWidget }))
+);
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const [activeDockPanel, setActiveDockPanel] = useState<'voice' | 'whatsapp' | null>(null);
+  const [mountedVoice, setMountedVoice] = useState(false);
+  const [mountedWhatsApp, setMountedWhatsApp] = useState(false);
+
+  const togglePanel = (panel: 'voice' | 'whatsapp') => {
+    if (panel === 'voice') setMountedVoice(true);
+    if (panel === 'whatsapp') setMountedWhatsApp(true);
+    setActiveDockPanel((prev) => (prev === panel ? null : panel));
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F8FA] text-brand">
@@ -29,24 +42,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
         data-testid="floating-concierge-dock"
         className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 flex flex-col items-end gap-3 max-w-[calc(100vw-2rem)]"
       >
-        <VoiceAgentWidget
-          open={activeDockPanel === 'voice'}
-          onToggle={() =>
-            setActiveDockPanel((prev) => (prev === 'voice' ? null : 'voice'))
-          }
-          onClose={() => setActiveDockPanel(null)}
-          showTrigger={false}
-        />
+        {mountedVoice && (
+          <Suspense fallback={null}>
+            <LazyVoiceAgentWidget
+              open={activeDockPanel === 'voice'}
+              onToggle={() => togglePanel('voice')}
+              onClose={() => setActiveDockPanel(null)}
+              showTrigger={false}
+            />
+          </Suspense>
+        )}
 
-        <WhatsAppFloatingButton
-          embedded
-          open={activeDockPanel === 'whatsapp'}
-          onToggle={() =>
-            setActiveDockPanel((prev) => (prev === 'whatsapp' ? null : 'whatsapp'))
-          }
-          onClose={() => setActiveDockPanel(null)}
-          showTrigger={false}
-        />
+        {mountedWhatsApp && (
+          <Suspense fallback={null}>
+            <LazyWhatsAppFloatingButton
+              embedded
+              open={activeDockPanel === 'whatsapp'}
+              onToggle={() => togglePanel('whatsapp')}
+              onClose={() => setActiveDockPanel(null)}
+              showTrigger={false}
+            />
+          </Suspense>
+        )}
 
         <div className="flex items-center gap-2">
           <button
@@ -56,9 +73,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               activeDockPanel === 'voice' ? 'Close Voice Assistant' : 'Open Voice Assistant'
             }
             aria-expanded={activeDockPanel === 'voice'}
-            onClick={() =>
-              setActiveDockPanel((prev) => (prev === 'voice' ? null : 'voice'))
-            }
+            onClick={() => togglePanel('voice')}
             className={`inline-flex items-center justify-center gap-2 h-12 px-3.5 sm:px-4 rounded-full backdrop-blur-xl text-xs font-semibold shadow-[0_14px_34px_-8px_rgba(16,29,50,0.45)] border active:scale-[0.97] transition-all duration-200 ease-editorial cursor-pointer whitespace-nowrap ${
               activeDockPanel === 'voice'
                 ? 'bg-[#3B828C] text-white border-white/40'
@@ -76,9 +91,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               activeDockPanel === 'whatsapp' ? 'Close WhatsApp chat' : 'Chat on WhatsApp'
             }
             aria-expanded={activeDockPanel === 'whatsapp'}
-            onClick={() =>
-              setActiveDockPanel((prev) => (prev === 'whatsapp' ? null : 'whatsapp'))
-            }
+            onClick={() => togglePanel('whatsapp')}
             className={`inline-flex items-center justify-center gap-2 h-12 w-12 sm:w-auto sm:px-4 rounded-full backdrop-blur-xl text-xs font-semibold shadow-[0_14px_34px_-8px_rgba(16,29,50,0.45)] border active:scale-[0.97] transition-all duration-200 ease-editorial cursor-pointer whitespace-nowrap ${
               activeDockPanel === 'whatsapp'
                 ? 'bg-[#1E293B] text-white border-white/40'

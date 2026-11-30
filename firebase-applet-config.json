@@ -3,6 +3,7 @@
   "appId": "1:62509999047:web:3435a6f57f57453e2c2fe2",
   "apiKey": "AIzaSyBAcpJAzz10Z4TIeRe9fzYIJRa9DeW7pZI",
   "authDomain": "smart-dream-10z9n.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-ac6518ff-653f-449a-89a6-c9e5c4898d98",
   "storageBucket": "smart-dream-10z9n.firebasestorage.app",
   "messagingSenderId": "62509999047",
   "measurementId": "",

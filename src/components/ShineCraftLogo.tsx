@@ -1,5 +1,7 @@
 export const SHINECRAFT_LOGO_PATH =
   '/assets/aistudio/6F3E2FA9-0B21-4E95-8449-AC5E605243A6_912f9f9f.png';
+export const SHINECRAFT_LOGO_WEBP_PATH =
+  '/assets/aistudio/6F3E2FA9-0B21-4E95-8449-AC5E605243A6_912f9f9f.webp';
 
 interface ShineCraftLogoProps {
   variant?: 'dark' | 'light';
@@ -43,14 +45,18 @@ export function ShineCraftLogo({
             : 'rounded-xl bg-brand-deep border border-brand/15 shadow-[0_6px_18px_-8px_rgba(16,29,50,0.4)]'
         }`}
       >
-        <img
-          src={SHINECRAFT_LOGO_PATH}
-          alt="ShineCraft — A Cleaner Space. A Brighter Life."
-          referrerPolicy="no-referrer"
-          className={`w-full h-full object-cover select-none ${
-            isLight ? 'scale-[1.08]' : 'scale-[1.1]'
-          }`}
-        />
+        <picture className="w-full h-full block">
+          <source srcSet={SHINECRAFT_LOGO_WEBP_PATH} type="image/webp" />
+          <img
+            src={SHINECRAFT_LOGO_PATH}
+            alt="ShineCraft — A Cleaner Space. A Brighter Life."
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className={`w-full h-full object-cover select-none ${
+              isLight ? 'scale-[1.08]' : 'scale-[1.1]'
+            }`}
+          />
+        </picture>
       </span>
 
       {!isLight && showWordmark && (

@@ -1,9 +1,9 @@
 import { db } from '../db/index.ts';
 import { notifications } from '../db/schema.ts';
 import {
-  NotificationEventType,
+  type NotificationEventType,
   sendTransactionalEmail,
-  SendTransactionalEmailArgs,
+  type SendTransactionalEmailArgs,
 } from './emailService.ts';
 
 export type { NotificationEventType };
