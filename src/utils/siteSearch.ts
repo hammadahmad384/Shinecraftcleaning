@@ -13,7 +13,7 @@ export const STATIC_HELP_PAGES: SearchResultItem[] = [
   { id: 'page-book', title: 'Book a Cleaning Appointment', subtitle: 'Schedule preferred Melbourne date and time window', category: 'Page', to: '/book-a-cleaning' },
   { id: 'page-pricing', title: 'Pricing & Service Packages', subtitle: 'Transparent AUD quotation structure and guide rates', category: 'Page', to: '/pricing' },
   { id: 'page-faq', title: 'Frequently Asked Questions', subtitle: 'Common questions about quotations, prep, and policies', category: 'FAQ', to: '/faq' },
-  { id: 'page-about', title: 'About ShineCraft', subtitle: 'Melbourne residential and commercial cleaning standards', category: 'Page', to: '/about' },
+  { id: 'page-about', title: 'About ShineCraft', subtitle: 'Melbourne cleaning standards, surface care, and written quotes', category: 'Page', to: '/about' },
   { id: 'page-contact', title: 'Contact Coordination Desk', subtitle: 'Get in touch with our Melbourne team', category: 'Page', to: '/contact' },
   { id: 'page-privacy', title: 'Privacy Policy', subtitle: 'How we manage customer and enquiry records securely', category: 'Page', to: '/privacy-policy' },
   { id: 'page-terms', title: 'Terms and Conditions', subtitle: 'Quotation terms and property access guidelines', category: 'Page', to: '/terms-and-conditions' },

@@ -253,19 +253,19 @@ export function Navbar() {
             </div>
 
             <Link
-              to="/residential-cleaning"
-              className={navLinkClass(isActive('/residential-cleaning'))}
+              to="/pricing"
+              className={navLinkClass(isActive('/pricing'))}
             >
-              Residential
-            </Link>
-            <Link
-              to="/commercial-cleaning"
-              className={navLinkClass(isActive('/commercial-cleaning'))}
-            >
-              Commercial
+              Pricing
             </Link>
             <Link to="/locations" className={navLinkClass(location.pathname.startsWith('/locations'))}>
               Locations
+            </Link>
+            <Link
+              to="/about"
+              className={navLinkClass(isActive('/about'))}
+            >
+              About
             </Link>
             <Link to="/contact" className={navLinkClass(isActive('/contact'))}>
               Contact

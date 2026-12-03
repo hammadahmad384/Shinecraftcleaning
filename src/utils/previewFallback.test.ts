@@ -36,9 +36,14 @@ test('buildStaticPreviewBootstrap provides full catalogue without fabricating pr
   const payload = buildStaticPreviewBootstrap();
 
   assert.equal(payload.storageMode, 'preview_fallback');
-  assert.equal(payload.services.length, 11);
+  assert.equal(payload.services.length, 10);
+  assert.ok(payload.services.some((s) => s.slug === 'couch-cleaning-melbourne'));
+  assert.ok(payload.services.some((s) => s.slug === 'rug-cleaning-melbourne'));
+  assert.equal(payload.services.some((s) => s.slug === 'end-of-lease-cleaning-melbourne'), false);
+  assert.equal(payload.services.some((s) => s.slug === 'deep-cleaning-melbourne'), false);
+  assert.equal(payload.services.some((s) => s.slug === 'commercial-cleaning-melbourne'), false);
   assert.equal(payload.locations.length, 15);
-  assert.equal(payload.pricingRules.length, 11);
+  assert.equal(payload.pricingRules.length, 10);
   assert.deepEqual(payload.reviews, []);
   assert.equal(payload.whatsappAdminPhone, '');
   assert.equal(payload.businessSettings.officialPhone, null);
@@ -73,13 +78,18 @@ test('buildFallbackSuburbCheck validates Victorian postcodes and matches Southba
   assert.equal(valid.body.matchedAreas[0]?.suburb, 'Southbank');
 });
 
-test('buildFallbackSitemapXml and getVoiceFallbackCatalog include Melbourne routes and services', () => {
+test('buildFallbackSitemapXml and getVoiceFallbackCatalog include Melbourne routes and services without removed routes', () => {
   const xml = buildFallbackSitemapXml('https://shinecraft.example.com/');
-  assert.match(xml, /https:\/\/shinecraft\.example\.com\/services\/house-cleaning-melbourne/);
+  assert.match(xml, /https:\/\/shinecraft\.example\.com\/services\/couch-cleaning-melbourne/);
+  assert.match(xml, /https:\/\/shinecraft\.example\.com\/services\/rug-cleaning-melbourne/);
   assert.match(xml, /https:\/\/shinecraft\.example\.com\/locations\/southbank/);
+  assert.doesNotMatch(xml, /\/residential-cleaning/);
+  assert.doesNotMatch(xml, /\/commercial-cleaning/);
+  assert.doesNotMatch(xml, /end-of-lease-cleaning-melbourne/);
+  assert.doesNotMatch(xml, /deep-cleaning-melbourne/);
 
   const voiceCatalog = getVoiceFallbackCatalog();
-  assert.equal(voiceCatalog.services.length, 11);
+  assert.equal(voiceCatalog.services.length, 10);
   assert.equal(voiceCatalog.locations.length, 15);
-  assert.equal(voiceCatalog.pricingRules.length, 11);
+  assert.equal(voiceCatalog.pricingRules.length, 10);
 });

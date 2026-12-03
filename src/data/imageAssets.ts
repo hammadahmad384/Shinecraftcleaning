@@ -4,6 +4,10 @@ export const CARPET_UPHOLSTERY_IMAGE =
   '/src/assets/images/service_carpet_upholstery_1795539583090.jpg';
 export const CARPET_EXTRACTION_IMAGE =
   '/src/assets/images/real_carpet_extraction_1796042795548.jpg';
+export const COUCH_CLEANING_IMAGE =
+  '/src/assets/images/couch_cleaning_melbourne_1796222074286.jpg';
+export const RUG_CLEANING_IMAGE =
+  '/src/assets/images/rug_cleaning_melbourne_1796222075414.jpg';
 export const SOFA_UPHOLSTERY_EXTRACTION_IMAGE =
   '/src/assets/images/real_sofa_upholstery_1796042796978.jpg';
 export const MATTRESS_CLEANING_IMAGE =
@@ -19,6 +23,6 @@ export const RESIDENTIAL_KITCHEN_IMAGE =
 export const WINDOW_GLASS_LOFT_IMAGE =
   '/src/assets/images/melbourne_window_glass_loft_1795610637410.jpg';
 export const BEFORE_DEMO_IMAGE =
-  '/src/assets/images/real_before_living_1796042795086.jpg';
+  '/src/assets/images/before_living_realistic_1796224039483.jpg';
 export const AFTER_DEMO_IMAGE =
   '/src/assets/images/after_clean_living_1795539585728.jpg';

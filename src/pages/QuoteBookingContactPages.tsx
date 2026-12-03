@@ -17,7 +17,7 @@ export function RequestQuotePage() {
     <>
       <SeoHead
         title="Request a Free Cleaning Quote Melbourne | ShineCraft"
-        description="Submit your property details to receive a clear, tailored cleaning quotation in AUD for homes, offices, carpets, upholstery, and vacate cleans across Melbourne."
+        description="Submit your property details to receive a clear, tailored cleaning quotation in AUD for carpets, couches, rugs, upholstery, and properties across Melbourne."
       />
       <section className="bg-brand text-[#F5F8FA] py-14">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
@@ -190,7 +190,7 @@ export function ContactPage() {
     <>
       <SeoHead
         title="Contact ShineCraft Melbourne | Enquiries & Support"
-        description="Contact ShineCraft in Melbourne for residential, commercial, or real estate cleaning quotations and partnership enquiries."
+        description="Contact ShineCraft in Melbourne for carpet, couch, rug, upholstery, and property cleaning quotations and enquiries."
       />
       <section className="bg-brand text-[#F8FAFC] py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
@@ -201,8 +201,8 @@ export function ContactPage() {
             Contact ShineCraft
           </h1>
           <p className="text-base text-[#CBD5E1] max-w-2xl leading-relaxed">
-            Reach our Melbourne coordination team for residential quotes, commercial contracts, or
-            property management partnerships.
+            Reach our Melbourne coordination team for carpet, couch, rug, upholstery, or property
+            cleaning quotations and scheduling support.
           </p>
         </div>
       </section>
@@ -401,7 +401,7 @@ export function ContactPage() {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us about your cleaning requirements, commercial portfolio, or question."
+                  placeholder="Tell us about your carpet, couch, rug, or property cleaning requirements."
                   className="w-full px-3.5 py-2.5 rounded-lg border border-[#B6C5D2] text-sm"
                 />
               </div>

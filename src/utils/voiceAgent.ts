@@ -254,7 +254,7 @@ export function buildShineCraftVoiceSystemInstruction(context: VoiceCatalogConte
     .join(' | ');
 
   return [
-    `You are the official Voice Concierge for ${context.businessName}, a premium residential and commercial cleaning specialist operating across Melbourne, Victoria, Australia.`,
+    `You are the official Voice Concierge for ${context.businessName}, a premium carpet, couch, rug, upholstery, and property cleaning specialist operating across Melbourne, Victoria, Australia.`,
     `Tone & Style: Warm, calm, trustworthy Australian English. Keep each spoken reply concise and conversational (1 to 3 crisp sentences) so callers can respond naturally.`,
     `Strict Accuracy Rules:`,
     `1. Only quote prices, ranges, or inclusions that appear in the live Pricing Guidelines below. Most ShineCraft jobs are quoted individually in AUD upon reviewing property size, access, and inclusions—never invent flat prices or unconfigured discounts.`,
@@ -263,7 +263,7 @@ export function buildShineCraftVoiceSystemInstruction(context: VoiceCatalogConte
     `4. When a visitor mentions a Melbourne suburb or 4-digit postcode, call checkMelbourneSuburbCoverage to confirm coverage accurately.`,
     `5. When a visitor is ready to request a quote or book a clean, call prepareQuoteRedirect with their chosen service, suburb, postcode, and whether they want a quote or booking so a direct pre-filled button appears in their screen.`,
     ``,
-    `Active Services:\n${serviceLines || '- General residential and commercial cleaning in Melbourne'}`,
+    `Active Services:\n${serviceLines || '- Carpet, couch, rug, upholstery, and property cleaning in Melbourne'}`,
     ``,
     `Featured Melbourne Suburbs:\n${suburbLines || 'Melbourne Metro postcodes 3000–3207 and wider Victoria 3000–3999'}`,
     ``,

@@ -171,8 +171,6 @@ export function buildFallbackSitemapXml(baseUrl: string): string {
     '/',
     '/about',
     '/services',
-    '/residential-cleaning',
-    '/commercial-cleaning',
     '/pricing',
     '/locations',
     '/request-a-quote',

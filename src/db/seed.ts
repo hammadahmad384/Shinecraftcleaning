@@ -1,4 +1,4 @@
-import { count, eq } from 'drizzle-orm';
+import { count, eq, inArray } from 'drizzle-orm';
 import { db } from './index.ts';
 import {
   adminUsers,
@@ -15,6 +15,13 @@ import {
 } from '../data/melbourneSeed.ts';
 
 let seedPromise: Promise<void> | null = null;
+
+const DEPRECATED_SERVICE_SLUGS = [
+  'airbnb-cleaning-melbourne',
+  'end-of-lease-cleaning-melbourne',
+  'deep-cleaning-melbourne',
+  'commercial-cleaning-melbourne',
+];
 
 async function runSeed() {
   // 1. Business settings singleton
@@ -35,7 +42,7 @@ async function runSeed() {
     });
   }
 
-  // 2. Services (upsert-safe by slug, and sync built-in image assets)
+  // 2. Services (upsert-safe by slug, sync built-in image assets, category & sort order)
   for (const svc of INITIAL_SERVICES) {
     await db
       .insert(services)
@@ -43,35 +50,71 @@ async function runSeed() {
       .onConflictDoNothing({ target: services.slug });
 
     const [existingSvc] = await db
-      .select({ id: services.id, imageUrl: services.imageUrl })
+      .select({
+        id: services.id,
+        imageUrl: services.imageUrl,
+        sortOrder: services.sortOrder,
+        category: services.category,
+        shortDescription: services.shortDescription,
+        fullDescription: services.fullDescription,
+        seoDescription: services.seoDescription,
+      })
       .from(services)
       .where(eq(services.slug, svc.slug));
 
-    if (
-      existingSvc &&
-      existingSvc.imageUrl.startsWith('/src/assets/images/') &&
-      existingSvc.imageUrl !== svc.imageUrl
-    ) {
-      await db
-        .update(services)
-        .set({ imageUrl: svc.imageUrl })
-        .where(eq(services.id, existingSvc.id));
+    if (existingSvc) {
+      const updates: Partial<typeof services.$inferInsert> = {};
+      if (
+        existingSvc.imageUrl.startsWith('/src/assets/images/') &&
+        existingSvc.imageUrl !== svc.imageUrl
+      ) {
+        updates.imageUrl = svc.imageUrl;
+      }
+      if (existingSvc.sortOrder !== svc.sortOrder) {
+        updates.sortOrder = svc.sortOrder;
+      }
+      if (existingSvc.category !== svc.category) {
+        updates.category = svc.category;
+      }
+      const staleServiceCopyRegex =
+        /residential|commercial|end[- ]of[- ]lease|vacate|deep[- ]clean/i;
+      if (
+        staleServiceCopyRegex.test(existingSvc.shortDescription || '') ||
+        staleServiceCopyRegex.test(existingSvc.fullDescription || '') ||
+        staleServiceCopyRegex.test(existingSvc.seoDescription || '')
+      ) {
+        updates.shortDescription = svc.shortDescription;
+        updates.fullDescription = svc.fullDescription;
+        updates.benefits = svc.benefits;
+        updates.inclusions = svc.inclusions;
+        updates.faqs = svc.faqs;
+        updates.seoTitle = svc.seoTitle;
+        updates.seoDescription = svc.seoDescription;
+      }
+      if (Object.keys(updates).length > 0) {
+        await db.update(services).set(updates).where(eq(services.id, existingSvc.id));
+      }
     }
   }
 
-  // 2b. Ensure deprecated airbnb-cleaning-melbourne service & stale Airbnb copy in service_areas are removed
-  await db.delete(services).where(eq(services.slug, 'airbnb-cleaning-melbourne'));
+  // 2b. Remove deprecated services & scrub stale service_areas references/copy
+  await db.delete(services).where(inArray(services.slug, DEPRECATED_SERVICE_SLUGS));
+
   const existingAreas = await db.select().from(serviceAreas);
   const seedAreaBySlug = new Map(INITIAL_LOCATIONS.map((loc) => [loc.slug, loc]));
-  const airbnbRegex = /airbnb|short[- ]stay/i;
+  const deprecatedCopyRegex =
+    /airbnb|short[- ]stay|end[- ]of[- ]lease|vacate|deep[- ]clean|commercial|residential/i;
 
   for (const area of existingAreas) {
-    const hasStaleSlug = (area.recommendedServiceSlugs || []).includes('airbnb-cleaning-melbourne');
+    const recommended = area.recommendedServiceSlugs || [];
+    const hasStaleSlug = recommended.some((slug) =>
+      DEPRECATED_SERVICE_SLUGS.includes(slug)
+    );
     const hasStaleCopy =
-      airbnbRegex.test(area.introText || '') ||
-      airbnbRegex.test(area.propertyConsiderations || '') ||
-      airbnbRegex.test(area.seoDescription || '') ||
-      airbnbRegex.test(JSON.stringify(area.faqs || []));
+      deprecatedCopyRegex.test(area.introText || '') ||
+      deprecatedCopyRegex.test(area.propertyConsiderations || '') ||
+      deprecatedCopyRegex.test(area.seoDescription || '') ||
+      deprecatedCopyRegex.test(JSON.stringify(area.faqs || []));
 
     if (hasStaleSlug || hasStaleCopy) {
       const cleanSeed = seedAreaBySlug.get(area.slug);
@@ -91,8 +134,8 @@ async function runSeed() {
         await db
           .update(serviceAreas)
           .set({
-            recommendedServiceSlugs: (area.recommendedServiceSlugs || []).filter(
-              (s) => s !== 'airbnb-cleaning-melbourne'
+            recommendedServiceSlugs: recommended.filter(
+              (s) => !DEPRECATED_SERVICE_SLUGS.includes(s)
             ),
           })
           .where(eq(serviceAreas.id, area.id));
@@ -108,13 +151,17 @@ async function runSeed() {
       .onConflictDoNothing({ target: serviceAreas.slug });
   }
 
-  // 4. Configurable pricing rules (quotation-based by default, no fabricated fixed prices)
-  const [{ value: ruleCount }] = await db
-    .select({ value: count() })
+  // 4. Configurable pricing rules (ensure every active service has a default rule without overwriting custom rates)
+  const allServices = await db.select().from(services);
+  const existingRules = await db
+    .select({ serviceId: pricingRules.serviceId })
     .from(pricingRules);
-  if (ruleCount === 0) {
-    const allServices = await db.select().from(services);
-    for (const svc of allServices) {
+  const existingRuleServiceIds = new Set(
+    existingRules.map((r) => r.serviceId).filter((id): id is string => Boolean(id))
+  );
+
+  for (const svc of allServices) {
+    if (!existingRuleServiceIds.has(svc.id)) {
       await db.insert(pricingRules).values({
         serviceId: svc.id,
         ruleName: `${svc.shortTitle} — Tailored Quotation`,
@@ -126,7 +173,7 @@ async function runSeed() {
         recurringDiscountNote:
           svc.slug === 'house-cleaning-melbourne' ||
           svc.slug === 'office-cleaning-melbourne'
-            ? 'Recurring weekly, fortnightly, or multi-property schedules available on request.'
+            ? 'Recurring weekly, fortnightly, or multi-visit schedules available on request.'
             : '',
         isActive: true,
       });

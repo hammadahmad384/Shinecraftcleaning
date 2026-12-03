@@ -30,8 +30,8 @@ const ADDITIONAL_OPTIONS = [
   'Balcony / sliding glass doors',
   'Window tracks & sills',
   'Pet hair & odour attention',
-  'Linen & presentation setup (host-supplied stock)',
-  'Multi-property or recurring commercial enquiry',
+  'Rug & entryway runner care',
+  'Fabric protection / stain guard enquiry',
 ];
 
 export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
@@ -48,8 +48,9 @@ export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
   const [otherServiceNote, setOtherServiceNote] = useState('');
 
   // Step 2
-  const [propertyCategory, setPropertyCategory] = useState<'residential' | 'commercial'>('residential');
   const [propertyType, setPropertyType] = useState('house');
+  const propertyCategory: 'residential' | 'commercial' =
+    propertyType === 'office' || propertyType === 'retail' ? 'commercial' : 'residential';
   const [bedrooms, setBedrooms] = useState(3);
   const [bathrooms, setBathrooms] = useState(2);
   const [approxSizeSqm, setApproxSizeSqm] = useState('');
@@ -93,8 +94,7 @@ export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
       const match = services.find((s) => s.slug === svcSlug || s.shortTitle === svcSlug);
       if (match) {
         setSelectedServices([match.title]);
-        if (match.category === 'commercial') {
-          setPropertyCategory('commercial');
+        if (match.slug === 'office-cleaning-melbourne') {
           setPropertyType('office');
         }
       }
@@ -468,7 +468,7 @@ export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
                         {checked ? '✓' : ''}
                       </span>
                     </div>
-                    <p className="text-xs text-brand/65 mt-1 capitalize">{svc.category}</p>
+                    <p className="text-xs text-brand/65 mt-1">Melbourne · AUD Quote</p>
                   </button>
                 );
               })}
@@ -510,31 +510,9 @@ export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="block text-sm font-medium text-brand mb-2">
-                  Property Category
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  {(['residential', 'commercial'] as const).map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setPropertyCategory(cat)}
-                      className={`py-2.5 px-4 rounded-lg text-sm font-semibold capitalize border cursor-pointer transition-colors ${
-                        propertyCategory === cat
-                          ? 'bg-brand text-white border-brand'
-                          : 'bg-[#F5F8FA] text-brand border-[#B6C5D2]'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
                 <label
                   htmlFor="property-type"
-                  className="block text-sm font-medium text-brand mb-2"
+                  className="block text-sm font-medium text-brand mb-1.5"
                 >
                   Property Type
                 </label>
@@ -547,47 +525,8 @@ export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
                   <option value="house">House / Townhouse</option>
                   <option value="apartment">Apartment / Unit</option>
                   <option value="office">Office / Suite</option>
-                  <option value="retail">Retail / Showroom</option>
                   <option value="other">Other Property</option>
                 </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label
-                  htmlFor="bedrooms-input"
-                  className="block text-sm font-medium text-brand mb-1.5"
-                >
-                  {propertyCategory === 'commercial' ? 'Rooms / Zones' : 'Bedrooms'}
-                </label>
-                <input
-                  id="bedrooms-input"
-                  type="number"
-                  min={0}
-                  max={30}
-                  value={bedrooms}
-                  onChange={(e) => setBedrooms(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#B6C5D2] text-sm tabular-nums focus:outline-none focus:border-brand"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="bathrooms-input"
-                  className="block text-sm font-medium text-brand mb-1.5"
-                >
-                  {propertyCategory === 'commercial' ? 'Washrooms' : 'Bathrooms'}
-                </label>
-                <input
-                  id="bathrooms-input"
-                  type="number"
-                  min={0}
-                  max={30}
-                  value={bathrooms}
-                  onChange={(e) => setBathrooms(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#B6C5D2] text-sm tabular-nums focus:outline-none focus:border-brand"
-                />
               </div>
 
               <div>
@@ -607,6 +546,45 @@ export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
                   className="w-full px-3.5 py-2.5 rounded-lg border border-[#B6C5D2] text-sm tabular-nums focus:outline-none focus:border-brand"
                 />
               </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="bedrooms-input"
+                  className="block text-sm font-medium text-brand mb-1.5"
+                >
+                  {propertyType === 'office' ? 'Rooms / Zones' : 'Bedrooms / Living Areas'}
+                </label>
+                <input
+                  id="bedrooms-input"
+                  type="number"
+                  min={0}
+                  max={30}
+                  value={bedrooms}
+                  onChange={(e) => setBedrooms(Number(e.target.value))}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#B6C5D2] text-sm tabular-nums focus:outline-none focus:border-brand"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="bathrooms-input"
+                  className="block text-sm font-medium text-brand mb-1.5"
+                >
+                  {propertyType === 'office' ? 'Washrooms' : 'Bathrooms'}
+                </label>
+                <input
+                  id="bathrooms-input"
+                  type="number"
+                  min={0}
+                  max={30}
+                  value={bathrooms}
+                  onChange={(e) => setBathrooms(Number(e.target.value))}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#B6C5D2] text-sm tabular-nums focus:outline-none focus:border-brand"
+                />
+              </div>
+
             </div>
 
             <div>
@@ -763,7 +741,7 @@ export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
                   <option value="Morning (08:00 - 11:30)">Morning (08:00 - 11:30)</option>
                   <option value="Midday (11:30 - 14:30)">Midday (11:30 - 14:30)</option>
                   <option value="Afternoon (14:30 - 17:30)">Afternoon (14:30 - 17:30)</option>
-                  <option value="After-Hours Commercial">After-Hours Commercial</option>
+                  <option value="After-Hours Appointment">After-Hours Appointment</option>
                 </select>
               </div>
             </div>
@@ -940,7 +918,7 @@ export function QuoteWizard({ mode = 'quote' }: QuoteWizardProps) {
                   </button>
                 </div>
                 <span className="font-medium text-right text-brand capitalize">
-                  {propertyCategory} · {propertyType} ({bedrooms} bed / {bathrooms} bath
+                  {propertyType} ({bedrooms} rooms / {bathrooms} bath
                   {approxSizeSqm ? ` · ${approxSizeSqm} sqm` : ''})
                 </span>
               </div>

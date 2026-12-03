@@ -155,7 +155,7 @@ export function AdminDashboardPage() {
     title: '',
     shortTitle: '',
     slug: '',
-    category: 'residential',
+    category: 'specialist',
     shortDescription: '',
   });
   const [newLocation, setNewLocation] = useState({
@@ -334,7 +334,7 @@ export function AdminDashboardPage() {
         method: 'POST',
         body: JSON.stringify(newService),
       });
-      setNewService({ title: '', shortTitle: '', slug: '', category: 'residential', shortDescription: '' });
+      setNewService({ title: '', shortTitle: '', slug: '', category: 'specialist', shortDescription: '' });
       await loadAllAdminData();
       await refreshBootstrap();
       showToast('ok', 'New service created.');
@@ -1074,9 +1074,9 @@ export function AdminDashboardPage() {
                   onChange={(e) => setNewService({ ...newService, category: e.target.value })}
                   className="rounded-lg border border-[#B6C5D2] px-3 py-2 text-xs"
                 >
-                  <option value="residential">residential</option>
-                  <option value="commercial">commercial</option>
                   <option value="specialist">specialist</option>
+                  <option value="upholstery">upholstery</option>
+                  <option value="general">general</option>
                 </select>
                 <button
                   type="submit"

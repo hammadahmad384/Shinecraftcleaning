@@ -23,12 +23,6 @@ const LegalPolicyPage = lazy(() =>
 const AllServicesPage = lazy(() =>
   import('./pages/ServicesPages').then((m) => ({ default: m.AllServicesPage }))
 );
-const ResidentialCleaningPage = lazy(() =>
-  import('./pages/ServicesPages').then((m) => ({ default: m.ResidentialCleaningPage }))
-);
-const CommercialCleaningPage = lazy(() =>
-  import('./pages/ServicesPages').then((m) => ({ default: m.CommercialCleaningPage }))
-);
 const ServiceDetailPage = lazy(() =>
   import('./pages/ServicesPages').then((m) => ({ default: m.ServiceDetailPage }))
 );
@@ -111,22 +105,6 @@ export default function App() {
                 element={
                   <Layout>
                     <ServiceDetailPage />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/residential-cleaning"
-                element={
-                  <Layout>
-                    <ResidentialCleaningPage />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/commercial-cleaning"
-                element={
-                  <Layout>
-                    <CommercialCleaningPage />
                   </Layout>
                 }
               />

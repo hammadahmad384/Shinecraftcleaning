@@ -4,9 +4,11 @@ import {
   CARPET_EXTRACTION_IMAGE,
   CARPET_UPHOLSTERY_IMAGE,
   COMMERCIAL_OFFICE_IMAGE,
+  COUCH_CLEANING_IMAGE,
   HERO_INTERIOR_IMAGE,
   MATTRESS_CLEANING_IMAGE,
   RESIDENTIAL_KITCHEN_IMAGE,
+  RUG_CLEANING_IMAGE,
   SOFA_UPHOLSTERY_EXTRACTION_IMAGE,
   VACATE_KITCHEN_IMAGE,
   WINDOW_GLASS_LOFT_IMAGE,
@@ -19,9 +21,11 @@ export {
   CARPET_EXTRACTION_IMAGE,
   CARPET_UPHOLSTERY_IMAGE,
   COMMERCIAL_OFFICE_IMAGE,
+  COUCH_CLEANING_IMAGE,
   HERO_INTERIOR_IMAGE,
   MATTRESS_CLEANING_IMAGE,
   RESIDENTIAL_KITCHEN_IMAGE,
+  RUG_CLEANING_IMAGE,
   SOFA_UPHOLSTERY_EXTRACTION_IMAGE,
   VACATE_KITCHEN_IMAGE,
   WINDOW_GLASS_LOFT_IMAGE,
@@ -32,7 +36,7 @@ export interface SeedService {
   slug: string;
   title: string;
   shortTitle: string;
-  category: 'residential' | 'commercial' | 'specialist';
+  category: 'specialist' | string;
   shortDescription: string;
   fullDescription: string;
   benefits: string[];
@@ -53,9 +57,9 @@ export const INITIAL_SERVICES: SeedService[] = [
     shortTitle: 'Carpet Cleaning',
     category: 'specialist',
     shortDescription:
-      'Deep hot-water extraction and fibre-safe stain treatment for residential carpets, rugs, and commercial floor coverings across Melbourne.',
+      'Deep hot-water extraction and fibre-safe stain treatment for wall-to-wall carpets, wool pile, and high-traffic hallways across Melbourne.',
     fullDescription:
-      'ShineCraft provides tailored carpet cleaning across Melbourne homes, apartments, and offices. Every visit begins with fibre and traffic-lane assessment, pre-treatment for targeted spots, and balanced hot-water extraction designed to lift embedded dust and allergens without over-wetting.',
+      'ShineCraft provides tailored carpet cleaning across Melbourne homes, apartments, and studios. Every visit begins with fibre and traffic-lane assessment, pre-treatment for targeted spots, and balanced hot-water extraction designed to lift embedded dust and allergens without over-wetting.',
     benefits: [
       'Helps reduce trapped household dust, pollen, and pet dander in high-traffic rooms',
       'Fibre-conscious pre-conditioning suited to wool, nylon, and synthetic carpets',
@@ -88,7 +92,85 @@ export const INITIAL_SERVICES: SeedService[] = [
     isFeatured: true,
     seoTitle: 'Carpet Cleaning Melbourne | Steam & Deep Extraction | ShineCraft',
     seoDescription:
-      'Professional carpet cleaning in Melbourne for homes, apartments, and rentals. Request a clear, tailored quotation from ShineCraft.',
+      'Professional carpet cleaning in Melbourne for homes, apartments, and studios. Request a clear, tailored quotation from ShineCraft.',
+  },
+  {
+    slug: 'couch-cleaning-melbourne',
+    title: 'Couch Cleaning Melbourne',
+    shortTitle: 'Couch Cleaning',
+    category: 'specialist',
+    shortDescription:
+      'Targeted deep extraction and stain attention for fabric couches, modular sectionals, chaises, and family lounges across Melbourne.',
+    fullDescription:
+      'Everyday living leaves couches holding onto body oils, pet hair, food crumbs, and surface dust. ShineCraft performs gentle fabric-checked couch cleaning across Melbourne—lifting embedded grime from seat cushions, armrests, and backrests without saturating internal foam.',
+    benefits: [
+      'Tailored cleaning chemistry for linen, cotton, chenille, velvet, and microfibre couches',
+      'Controlled low-moisture extraction protects timber frames and cushion fillings',
+      'Targets pet hair, drink spills, and high-contact headrest and armrest marks',
+      'Easy to pair with carpet or rug cleaning during the same Melbourne appointment',
+    ],
+    inclusions: [
+      'Couch fabric identification and discreet colourfastness test',
+      'Detailed crevice and cushion-seam dry vacuuming',
+      'Targeted stain pre-conditioning and gentle warm extraction rinse',
+      'Fibre grooming and odour-neutralising finish',
+    ],
+    faqs: [
+      {
+        q: 'Can you clean large L-shaped or modular couches?',
+        a: 'Yes. Note the approximate seating count and any chaise or ottoman pieces in your quote request so we can prepare an accurate written AUD quote.',
+      },
+      {
+        q: 'How soon can we sit on the couch after cleaning?',
+        a: 'Thanks to balanced moisture recovery and natural room airflow, most fabric couches feel touch-dry within several hours.',
+      },
+    ],
+    imageUrl: COUCH_CLEANING_IMAGE,
+    sortOrder: 2,
+    isActive: true,
+    isFeatured: true,
+    seoTitle: 'Couch Cleaning Melbourne | Fabric & Modular Lounges | ShineCraft',
+    seoDescription:
+      'Thorough couch and sectional lounge cleaning across Melbourne suburbs. Request a tailored fabric cleaning quote from ShineCraft.',
+  },
+  {
+    slug: 'rug-cleaning-melbourne',
+    title: 'Rug Cleaning Melbourne',
+    shortTitle: 'Rug Cleaning',
+    category: 'specialist',
+    shortDescription:
+      'Fibre-safe deep-pile extraction for wool, synthetic, flatweave, and living-room area rugs to restore pile softness and colour clarity.',
+    fullDescription:
+      'Area rugs anchor living spaces and dining rooms while absorbing heavy foot traffic, pet fur, and fine grit. ShineCraft cleans wool, synthetic, and woven area rugs throughout Melbourne with pH-appropriate solutions that lift deep soil while protecting backing, fringes, and timber floors underneath.',
+    benefits: [
+      'Surface-safe cleaning tailored to wool, polypropylene, nylon, and blended weaves',
+      'Floor-conscious moisture control to protect oak floorboards and stone surfaces beneath rugs',
+      'Reduces trapped allergens, fine grit, and pet odours from dense rug pile',
+      'Conveniently bundled with carpet, couch, or sofa cleaning visits',
+    ],
+    inclusions: [
+      'Rug fibre, dye-stability, and backing inspection prior to treatment',
+      'Thorough slow-pass vacuuming to lift dry grit from deep within the pile',
+      'Balanced pre-spray conditioning, gentle extraction rinse, and neutralising finish',
+      'Pile grooming for an even, refreshed finish',
+    ],
+    faqs: [
+      {
+        q: 'Do you clean area rugs on site without damaging hardwood floors?',
+        a: 'Yes. We use protective floor barriers and controlled moisture recovery around timber, parquetry, and engineered oak flooring.',
+      },
+      {
+        q: 'What types of rugs can ShineCraft assess?',
+        a: 'We clean everyday wool, synthetic, tufted, and flatweave area rugs. Let us know the rug dimensions and material in your quote request—antique silk or delicate hand-knotted rugs are assessed carefully before any wet work.',
+      },
+    ],
+    imageUrl: RUG_CLEANING_IMAGE,
+    sortOrder: 3,
+    isActive: true,
+    isFeatured: true,
+    seoTitle: 'Rug Cleaning Melbourne | Wool & Area Rug Care | ShineCraft',
+    seoDescription:
+      'Careful wool and area rug cleaning across Melbourne homes and apartments. Request a clear tailored quote from ShineCraft.',
   },
   {
     slug: 'sofa-cleaning-melbourne',
@@ -96,14 +178,14 @@ export const INITIAL_SERVICES: SeedService[] = [
     shortTitle: 'Sofa Cleaning',
     category: 'specialist',
     shortDescription:
-      'Fabric-safe lounge, modular couch, and armchair deep cleaning that refreshes cushions and removes everyday build-up.',
+      'Fabric-safe sofa, daybed, and armchair extraction cleaning that refreshes cushions and removes everyday build-up.',
     fullDescription:
-      'Living room lounges collect body oils, dust, and spills deep within weave fibres. ShineCraft matches cleaning chemistry and suction strength to your sofa upholstery—whether linen, cotton blend, microfibre, or synthetics—leaving seating fresh and comfortable.',
+      'Living room sofas collect body oils, dust, and spills deep within weave fibres. ShineCraft matches cleaning chemistry and suction strength to your sofa upholstery—whether linen, cotton blend, microfibre, or synthetics—leaving seating fresh and comfortable.',
     benefits: [
-      'Fabric-tested approach tailored to linen, velvet, microfibre, and woven lounges',
+      'Fabric-tested approach tailored to linen, velvet, microfibre, and woven sofas',
       'Removes trapped dust and surface marks from seat cushions, armrests, and headrests',
       'Low-moisture tools protect internal foam and timber sofa frames',
-      'Ideal to combine with carpet or rug cleaning in a single appointment',
+      'Ideal to combine with carpet, couch, or rug cleaning in a single appointment',
     ],
     inclusions: [
       'Upholstery fabric check and discreet colourfastness test',
@@ -113,8 +195,8 @@ export const INITIAL_SERVICES: SeedService[] = [
     ],
     faqs: [
       {
-        q: 'Do you clean modular sectionals and chaise lounges?',
-        a: 'Yes. Specify the number of seats and whether there is a chaise or ottoman in your quotation request so we can prepare an accurate quote.',
+        q: 'Do you clean delicate two-seater and three-seater fabric sofas?',
+        a: 'Yes. Specify the number of seats and fabric type in your quotation request so we can prepare an accurate quote.',
       },
       {
         q: 'Is sofa cleaning safe for delicate linen covers?',
@@ -122,12 +204,12 @@ export const INITIAL_SERVICES: SeedService[] = [
       },
     ],
     imageUrl: SOFA_UPHOLSTERY_EXTRACTION_IMAGE,
-    sortOrder: 2,
+    sortOrder: 4,
     isActive: true,
     isFeatured: true,
-    seoTitle: 'Sofa Cleaning Melbourne | Couch & Lounge Refresh | ShineCraft',
+    seoTitle: 'Sofa Cleaning Melbourne | Fine Fabric Sofa Care | ShineCraft',
     seoDescription:
-      'Gentle, thorough sofa and couch cleaning across Melbourne suburbs. Book a custom fabric inspection and quote with ShineCraft.',
+      'Gentle, thorough sofa cleaning across Melbourne suburbs. Book a custom fabric inspection and quote with ShineCraft.',
   },
   {
     slug: 'upholstery-cleaning-melbourne',
@@ -135,13 +217,13 @@ export const INITIAL_SERVICES: SeedService[] = [
     shortTitle: 'Upholstery Cleaning',
     category: 'specialist',
     shortDescription:
-      'Detailed fabric restoration for dining chairs, ottomans, bedheads, and commercial soft seating across Melbourne.',
+      'Detailed fabric restoration for dining chairs, ottomans, bedheads, and soft seating across Melbourne.',
     fullDescription:
-      'Beyond living room couches, upholstered dining chairs, upholstered bedheads, reception seating, and office partitions absorb dust and spills daily. ShineCraft provides careful fabric care for residential and commercial upholstery throughout Melbourne.',
+      'Beyond living room couches, upholstered dining chairs, upholstered bedheads, reception seating, and study armchairs absorb dust and spills daily. ShineCraft provides careful fabric care for upholstered pieces throughout Melbourne.',
     benefits: [
-      'Extends the presentation and cleanliness of home and hospitality seating',
+      'Extends the presentation and cleanliness of home and studio seating',
       'Careful moisture control around decorative stitching, piping, and timber legs',
-      'Available for single residential pieces or commercial office chair batches',
+      'Available for single pieces or full dining and studio chair sets',
     ],
     inclusions: [
       'Fabric assessment and dry particulate removal',
@@ -150,17 +232,17 @@ export const INITIAL_SERVICES: SeedService[] = [
     ],
     faqs: [
       {
-        q: 'Can you quote for a set of dining chairs or office chairs?',
-        a: 'Yes. Let us know the total number of chairs and fabric type in the quote form and we will provide an itemised quotation.',
+        q: 'Can you quote for a set of dining chairs or upholstered bedheads?',
+        a: 'Yes. Let us know the total number of chairs or pieces and fabric type in the quote form and we will provide an itemised quotation.',
       },
     ],
     imageUrl: CARPET_UPHOLSTERY_IMAGE,
-    sortOrder: 3,
+    sortOrder: 5,
     isActive: true,
     isFeatured: true,
     seoTitle: 'Upholstery Cleaning Melbourne | Dining & Soft Seating | ShineCraft',
     seoDescription:
-      'Professional upholstery cleaning in Melbourne for dining chairs, bedheads, and commercial seating. Request a free quote from ShineCraft.',
+      'Professional upholstery cleaning in Melbourne for dining chairs, bedheads, and ottomans. Request a free quote from ShineCraft.',
   },
   {
     slug: 'mattress-cleaning-melbourne',
@@ -188,7 +270,7 @@ export const INITIAL_SERVICES: SeedService[] = [
       },
     ],
     imageUrl: MATTRESS_CLEANING_IMAGE,
-    sortOrder: 4,
+    sortOrder: 6,
     isActive: true,
     isFeatured: true,
     seoTitle: 'Mattress Cleaning Melbourne | Hygienic Deep Refresh | ShineCraft',
@@ -196,50 +278,12 @@ export const INITIAL_SERVICES: SeedService[] = [
       'Deep mattress cleaning and allergen extraction in Melbourne for queen, king, and family bedrooms. Request a quote from ShineCraft.',
   },
   {
-    slug: 'end-of-lease-cleaning-melbourne',
-    title: 'End of Lease Cleaning Melbourne',
-    shortTitle: 'End of Lease Cleaning',
-    category: 'residential',
-    shortDescription:
-      'Comprehensive vacate cleaning aligned with Melbourne real estate inspection checklists for apartments, townhouses, and houses.',
-    fullDescription:
-      'Moving out of a Melbourne rental requires meticulous attention to kitchens, ovens, bathrooms, skirting boards, tracks, and internal glass. ShineCraft delivers structured vacate cleans tailored to your property size and agent checklist, with optional carpet steam cleaning bundled in one coordinated visit.',
-    benefits: [
-      'Checklist-driven clean covering kitchens, bathrooms, bedrooms, and living areas',
-      'Optional add-ons for carpet steam cleaning, interior windows, and balconies',
-      'Single clear quotation for tenants, landlords, and property managers',
-    ],
-    inclusions: [
-      'Kitchen deep clean including benchtops, rangehood filters, splashback, and oven interior',
-      'Bathrooms, showers, grout surfaces, mirrors, vanity drawers, and exhaust vents',
-      'Wardrobes, shelving, light switches, power points, skirting boards, and window tracks',
-      'Hard floors vacuumed and mopped; carpets thoroughly vacuumed (steam extraction optional)',
-    ],
-    faqs: [
-      {
-        q: 'Can carpet steam cleaning be included with an end of lease clean?',
-        a: 'Yes. Select both End of Lease Cleaning and Carpet Cleaning in our quote request so we can schedule a coordinated visit and provide a combined quote.',
-      },
-      {
-        q: 'Does the property need to be empty?',
-        a: 'For an end of lease clean, furniture and personal belongings should be removed prior to arrival, with electricity and hot water connected.',
-      },
-    ],
-    imageUrl: VACATE_KITCHEN_IMAGE,
-    sortOrder: 5,
-    isActive: true,
-    isFeatured: true,
-    seoTitle: 'End of Lease Cleaning Melbourne | Vacate Cleaning | ShineCraft',
-    seoDescription:
-      'Thorough end of lease and vacate cleaning across Melbourne suburbs for apartments and homes. Request a tailored quotation from ShineCraft.',
-  },
-  {
     slug: 'house-cleaning-melbourne',
     title: 'House Cleaning Melbourne',
     shortTitle: 'House Cleaning',
-    category: 'residential',
+    category: 'specialist',
     shortDescription:
-      'Reliable one-off or recurring weekly and fortnightly residential cleaning for Melbourne houses, apartments, and townhouses.',
+      'Reliable one-off or recurring weekly and fortnightly cleaning for Melbourne houses, apartments, and townhouses.',
     fullDescription:
       'Designed around busy Melbourne households, ShineCraft offers consistent general and recurring house cleaning. Choose one-time refreshes or weekly, fortnightly, and monthly schedules tailored to your rooms, surfaces, and household preferences.',
     benefits: [
@@ -260,113 +304,46 @@ export const INITIAL_SERVICES: SeedService[] = [
       },
     ],
     imageUrl: AFTER_DEMO_IMAGE,
-    sortOrder: 6,
+    sortOrder: 7,
     isActive: true,
     isFeatured: true,
     seoTitle: 'House Cleaning Melbourne | Regular & One-Off Home Cleaners | ShineCraft',
     seoDescription:
-      'Trusted residential house and apartment cleaning across Melbourne. Flexible weekly, fortnightly, and one-off quotes from ShineCraft.',
-  },
-  {
-    slug: 'deep-cleaning-melbourne',
-    title: 'Deep Cleaning Melbourne',
-    shortTitle: 'Deep Cleaning',
-    category: 'residential',
-    shortDescription:
-      'Intensive top-to-bottom spring and reset cleaning targeting built-up grease, soap residue, skirting boards, and detail zones.',
-    fullDescription:
-      'When a property needs more than a routine tidy, ShineCraft Deep Cleaning restores overlooked corners—from kitchen rangehoods and tile grout lines to window tracks, cabinetry exteriors, and high shelving.',
-    benefits: [
-      'Ideal for seasonal resets, pre-sale preparation, or post-event restoration',
-      'Extra dwell time on bathroom scale, kitchen grease, and high-touch trim',
-      'Customisable checklist based on your home priorities',
-    ],
-    inclusions: [
-      'Detailed skirting boards, door frames, architraves, and switch plates',
-      'Intensive bathroom descaling, glass screen polishing, and tile scrubbing',
-      'Kitchen degreasing including rangehood exterior, splashback, and appliance fronts',
-      'Thorough edge vacuuming and hard floor detailing',
-    ],
-    faqs: [
-      {
-        q: 'What is the difference between regular house cleaning and deep cleaning?',
-        a: 'Deep cleaning allows extra time for built-up areas such as skirting boards, bathroom descaling, window tracks, and heavy kitchen detailing that fall outside routine upkeep.',
-      },
-    ],
-    imageUrl: HERO_INTERIOR_IMAGE,
-    sortOrder: 7,
-    isActive: true,
-    isFeatured: false,
-    seoTitle: 'Deep Cleaning Melbourne | Intensive Spring Home Clean | ShineCraft',
-    seoDescription:
-      'Comprehensive deep and spring cleaning for Melbourne homes and apartments. Request a clear tailored quote from ShineCraft.',
+      'Trusted house and apartment cleaning across Melbourne. Flexible weekly, fortnightly, and one-off quotes from ShineCraft.',
   },
   {
     slug: 'office-cleaning-melbourne',
     title: 'Office Cleaning Melbourne',
     shortTitle: 'Office Cleaning',
-    category: 'commercial',
+    category: 'specialist',
     shortDescription:
       'Consistent after-hours or daytime cleaning for Melbourne offices, studios, consulting suites, and co-working spaces.',
     fullDescription:
-      'A clean workplace supports staff comfort and leaves a strong impression on visiting clients. ShineCraft partners with Melbourne offices to deliver scheduled workstation, boardroom, kitchen, and washroom maintenance with minimal disruption.',
+      'A clean workplace supports staff comfort and leaves a strong impression on visiting clients. ShineCraft partners with Melbourne offices and studios to deliver scheduled workstation, boardroom, kitchen, and washroom maintenance with minimal disruption.',
     benefits: [
-      'After-hours, early morning, or weekend scheduling to suit business operations',
+      'After-hours, early morning, or weekend scheduling to suit operations',
       'Consistent checklists covering boardrooms, shared kitchens, and amenities',
-      'Transparent commercial quotations with clear scope of works',
+      'Transparent quotations with clear scope of works',
     ],
     inclusions: [
       'Reception, boardroom glass doors, and shared meeting table presentation',
       'Workstation surfaces, communal touchpoints, and bin emptying',
       'Staff kitchenettes, coffee stations, sinks, and breakroom tables',
-      'Commercial washrooms, mirrors, floors, and consumable top-up checks where agreed',
+      'Washrooms, mirrors, floors, and consumable top-up checks where agreed',
     ],
     faqs: [
       {
-        q: 'Do you provide recurring contracts for small and mid-sized Melbourne offices?',
-        a: 'Yes. Submit your approximate square metre floor area and preferred weekly visit frequency for a tailored commercial proposal.',
+        q: 'Do you provide recurring schedules for small and mid-sized Melbourne offices?',
+        a: 'Yes. Submit your approximate square metre floor area and preferred weekly visit frequency for a tailored proposal.',
       },
     ],
     imageUrl: COMMERCIAL_OFFICE_IMAGE,
     sortOrder: 8,
     isActive: true,
     isFeatured: true,
-    seoTitle: 'Office Cleaning Melbourne | Commercial Workplaces | ShineCraft',
+    seoTitle: 'Office Cleaning Melbourne | Workplaces & Studios | ShineCraft',
     seoDescription:
-      'Reliable Melbourne office cleaning for studios, corporate suites, and shared workspaces. Request a commercial quotation from ShineCraft.',
-  },
-  {
-    slug: 'commercial-cleaning-melbourne',
-    title: 'Commercial Cleaning Melbourne',
-    shortTitle: 'Commercial Cleaning',
-    category: 'commercial',
-    shortDescription:
-      'Tailored cleaning programs for retail showrooms, medical suites, strata common areas, and managed commercial buildings.',
-    fullDescription:
-      'ShineCraft works alongside Melbourne retail operators, strata committees, and commercial facility managers to maintain spotless front-of-house environments, lobbies, and shared corridors on reliable schedules.',
-    benefits: [
-      'Tailored scopes for retail storefronts, clinics, lobbies, and strata spaces',
-      'Central account communication and flexible multi-site scheduling',
-      'Itemised commercial billing options upon agreement',
-    ],
-    inclusions: [
-      'Entry glass, reception counters, display fixtures, and hard floor polishing',
-      'Strata foyers, lift lobbies, stairwell handrails, and mailroom zones',
-      'Back-of-house staff amenities and waste room tidying',
-    ],
-    faqs: [
-      {
-        q: 'Can property managers request cleaning across multiple commercial sites?',
-        a: 'Yes. Note your portfolio details in our quotation form or Contact page and we will coordinate an on-site walkthrough.',
-      },
-    ],
-    imageUrl: WINDOW_GLASS_LOFT_IMAGE,
-    sortOrder: 9,
-    isActive: true,
-    isFeatured: true,
-    seoTitle: 'Commercial Cleaning Melbourne | Retail & Strata Spaces | ShineCraft',
-    seoDescription:
-      'Professional commercial, retail, and strata common-area cleaning across Melbourne. Request a tailored commercial quote from ShineCraft.',
+      'Reliable Melbourne office cleaning for studios, consulting suites, and shared workspaces. Request a tailored quotation from ShineCraft.',
   },
   {
     slug: 'window-cleaning-melbourne',
@@ -380,7 +357,7 @@ export const INITIAL_SERVICES: SeedService[] = [
     benefits: [
       'Clears salt haze, urban dust, and fingerprints from glass doors and windows',
       'Includes frame wipe-down and sliding track vacuuming where requested',
-      'Suitable for residential homes, balconies, and ground-floor retail shopfronts',
+      'Suitable for homes, balconies, and ground-floor storefronts',
     ],
     inclusions: [
       'Interior window glass and sliding glass door squeegee finish',
@@ -390,22 +367,22 @@ export const INITIAL_SERVICES: SeedService[] = [
     faqs: [
       {
         q: 'Do you clean high-rise exterior windows that require rope access?',
-        a: 'We clean interior windows and safe, reachable exterior/balcony panes. High-rise abseiling or boom-lift glazing is outside standard residential scope.',
+        a: 'We clean interior windows and safe, reachable exterior/balcony panes. High-rise abseiling or boom-lift glazing is outside our standard scope.',
       },
     ],
     imageUrl: WINDOW_SQUEEGEE_IMAGE,
-    sortOrder: 11,
+    sortOrder: 9,
     isActive: true,
     isFeatured: true,
     seoTitle: 'Window Cleaning Melbourne | Interior & Accessible Glass | ShineCraft',
     seoDescription:
-      'Streak-free residential and shopfront window cleaning across Melbourne. Request a free quotation from ShineCraft.',
+      'Streak-free window and sliding glass cleaning across Melbourne. Request a free quotation from ShineCraft.',
   },
   {
     slug: 'move-in-cleaning-melbourne',
     title: 'Move-In Cleaning Melbourne',
     shortTitle: 'Move-In Cleaning',
-    category: 'residential',
+    category: 'specialist',
     shortDescription:
       'Fresh pre-occupancy sanitisation of kitchens, cupboards, bathrooms, and floors before your furniture arrives.',
     fullDescription:
@@ -413,7 +390,7 @@ export const INITIAL_SERVICES: SeedService[] = [
     benefits: [
       'Clean inside empty kitchen pantries, wardrobes, and vanity drawers before unpacking',
       'Sanitise bathrooms, toilets, and high-touch handles prior to family arrival',
-      'Can be combined with carpet steam cleaning or mattress refresh',
+      'Can be combined with carpet, couch, rug, or mattress cleaning',
     ],
     inclusions: [
       'Interior and exterior wipe of empty kitchen cupboards and drawers',
@@ -427,7 +404,7 @@ export const INITIAL_SERVICES: SeedService[] = [
       },
     ],
     imageUrl: RESIDENTIAL_KITCHEN_IMAGE,
-    sortOrder: 12,
+    sortOrder: 10,
     isActive: true,
     isFeatured: false,
     seoTitle: 'Move-In Cleaning Melbourne | Pre-Occupancy Home Clean | ShineCraft',
@@ -459,14 +436,14 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3000',
     region: 'Inner City',
     introText:
-      'ShineCraft provides residential apartment, end-of-lease, and commercial office cleaning across Melbourne CBD (3000), supporting high-rise residents and corporate suites.',
+      'ShineCraft provides tailored apartment, carpet, couch, rug, and office cleaning across Melbourne CBD (3000), supporting city apartments and workspaces.',
     propertyConsiderations:
-      'CBD apartments and commercial towers often require lift-booking windows, concise parking coordination, and low-moisture carpet or floor care suitable for strata buildings.',
+      'CBD apartments and towers often require lift-booking windows, concise parking coordination, and low-moisture carpet, couch, or rug care suitable for strata buildings.',
     recommendedServiceSlugs: [
-      'office-cleaning-melbourne',
-      'house-cleaning-melbourne',
-      'end-of-lease-cleaning-melbourne',
       'carpet-cleaning-melbourne',
+      'couch-cleaning-melbourne',
+      'rug-cleaning-melbourne',
+      'office-cleaning-melbourne',
     ],
     faqs: [
       {
@@ -477,7 +454,7 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     isPublished: true,
     seoTitle: 'Cleaning Services Melbourne CBD (3000) | ShineCraft',
     seoDescription:
-      'Apartment, office, carpet, and end-of-lease cleaning in Melbourne CBD 3000. Request a clear quotation from ShineCraft.',
+      'Carpet, couch, rug, apartment, and office cleaning in Melbourne CBD 3000. Request a clear quotation from ShineCraft.',
     lat: '-37.813600',
     lng: '144.963100',
   },
@@ -487,14 +464,14 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3006',
     region: 'Inner City',
     introText:
-      'From riverfront apartments to boutique corporate studios along City Road and Sturt Street, ShineCraft delivers tailored home, glass, and carpet cleaning in Southbank (3006).',
+      'From riverfront apartments to boutique studios along City Road and Sturt Street, ShineCraft delivers tailored carpet, couch, rug, and window cleaning in Southbank (3006).',
     propertyConsiderations:
-      'High-rise glazing and balcony sliding doors in Southbank collect urban dust quickly, while wool carpets in apartments benefit from balanced hot-water extraction.',
+      'High-rise glazing and balcony sliding doors in Southbank collect urban dust quickly, while wool carpets and area rugs benefit from balanced hot-water extraction.',
     recommendedServiceSlugs: [
-      'end-of-lease-cleaning-melbourne',
-      'window-cleaning-melbourne',
       'carpet-cleaning-melbourne',
-      'house-cleaning-melbourne',
+      'couch-cleaning-melbourne',
+      'window-cleaning-melbourne',
+      'rug-cleaning-melbourne',
     ],
     faqs: [
       {
@@ -505,7 +482,7 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     isPublished: true,
     seoTitle: 'Cleaning Services Southbank (3006) | ShineCraft',
     seoDescription:
-      'Professional apartment, end-of-lease, window, and carpet cleaning in Southbank 3006. Request a quote from ShineCraft.',
+      'Professional carpet, couch, rug, and window cleaning in Southbank 3006. Request a quote from ShineCraft.',
     lat: '-37.826600',
     lng: '144.964300',
   },
@@ -515,14 +492,14 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3008',
     region: 'Inner City',
     introText:
-      'ShineCraft serves Docklands (3008) apartments and waterfront offices with thorough residential, commercial, and upholstery cleaning.',
+      'ShineCraft serves Docklands (3008) apartments and waterfront workspaces with thorough carpet, couch, rug, window, and upholstery cleaning.',
     propertyConsiderations:
-      'Harbour breezes around Victoria Harbour and NewQuay bring fine salt and moisture onto balcony glass and window tracks, making periodic glass and track detailing essential.',
+      'Harbour breezes around Victoria Harbour and NewQuay bring fine salt and moisture onto balcony glass and window tracks, making periodic glass and upholstery detailing essential.',
     recommendedServiceSlugs: [
-      'house-cleaning-melbourne',
       'window-cleaning-melbourne',
+      'couch-cleaning-melbourne',
+      'house-cleaning-melbourne',
       'office-cleaning-melbourne',
-      'sofa-cleaning-melbourne',
     ],
     faqs: [
       {
@@ -533,7 +510,7 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     isPublished: true,
     seoTitle: 'Cleaning Services Docklands (3008) | ShineCraft',
     seoDescription:
-      'Apartment, commercial office, window, and upholstery cleaning in Docklands 3008 by ShineCraft.',
+      'Apartment, window, couch, rug, and office cleaning in Docklands 3008 by ShineCraft.',
     lat: '-37.814200',
     lng: '144.946000',
   },
@@ -543,25 +520,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3121',
     region: 'Inner East',
     introText:
-      'Supporting Richmond (3121) Victorian cottages, warehouse conversions, and Bridge Road / Swan Street offices with meticulous residential and commercial cleaning.',
+      'Supporting Richmond (3121) Victorian cottages, warehouse conversions, and Bridge Road / Swan Street offices with meticulous carpet, couch, rug, and home cleaning.',
     propertyConsiderations:
-      'Richmond blends converted industrial lofts with timber floors, heritage terraces, and modern offices—requiring surface-safe care for oiled timber, concrete, and wool rugs.',
+      'Richmond blends converted industrial lofts with timber floors, heritage terraces, and modern studios—requiring surface-safe care for oiled timber, linen couches, and wool rugs.',
     recommendedServiceSlugs: [
-      'house-cleaning-melbourne',
-      'office-cleaning-melbourne',
-      'deep-cleaning-melbourne',
+      'rug-cleaning-melbourne',
+      'couch-cleaning-melbourne',
       'carpet-cleaning-melbourne',
+      'house-cleaning-melbourne',
     ],
     faqs: [
       {
-        q: 'Do you clean converted warehouse offices in Richmond and Cremorne?',
-        a: 'Yes, we provide tailored quotations for studios, showrooms, and commercial suites throughout 3121.',
+        q: 'Do you clean wool rugs and fabric couches in Richmond and Cremorne?',
+        a: 'Yes, we provide tailored quotations for homes, apartments, and studios throughout 3121.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services Richmond (3121) | ShineCraft',
     seoDescription:
-      'House, office, deep, and carpet cleaning across Richmond and Cremorne 3121. Request a free quote from ShineCraft.',
+      'Carpet, couch, rug, house, and office cleaning across Richmond and Cremorne 3121. Request a free quote from ShineCraft.',
     lat: '-37.818300',
     lng: '145.001800',
   },
@@ -571,25 +548,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3182',
     region: 'Inner South',
     introText:
-      'ShineCraft delivers dependable apartment, end-of-lease, sofa, and house cleaning throughout St Kilda (3182) and nearby bayside pockets.',
+      'ShineCraft delivers dependable couch, rug, carpet, sofa, and house cleaning throughout St Kilda (3182) and nearby bayside pockets.',
     propertyConsiderations:
       'Bayside apartments and period Art Deco flats often feature timber trims, tiled bathrooms, and sandy entry rugs that benefit from deep extraction and careful detailing.',
     recommendedServiceSlugs: [
-      'end-of-lease-cleaning-melbourne',
-      'house-cleaning-melbourne',
+      'couch-cleaning-melbourne',
+      'rug-cleaning-melbourne',
       'sofa-cleaning-melbourne',
       'window-cleaning-melbourne',
     ],
     faqs: [
       {
-        q: 'Do you offer combined vacate and carpet cleaning in St Kilda?',
-        a: 'Yes, you can select both End of Lease Cleaning and Carpet Cleaning in a single quotation request.',
+        q: 'Do you offer combined couch, rug, and carpet cleaning in St Kilda?',
+        a: 'Yes, you can select Couch Cleaning, Rug Cleaning, and Carpet Cleaning in a single quotation request.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services St Kilda (3182) | ShineCraft',
     seoDescription:
-      'End of lease, house, window, and upholstery cleaning in St Kilda 3182. Get a clear quote from ShineCraft.',
+      'Couch, rug, carpet, window, and upholstery cleaning in St Kilda 3182. Get a clear quote from ShineCraft.',
     lat: '-37.867900',
     lng: '144.980000',
   },
@@ -599,25 +576,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3141',
     region: 'Inner South',
     introText:
-      'Serving South Yarra (3141) residences, Toorak Road retail boutiques, and apartment complexes with refined home, upholstery, and commercial cleaning.',
+      'Serving South Yarra (3141) residences and apartment complexes with refined carpet, couch, rug, sofa, and interior cleaning.',
     propertyConsiderations:
-      'Many South Yarra homes feature natural stone benchtops, custom linen lounges, and wool carpets that require pH-neutral products and careful fabric inspection.',
+      'Many South Yarra homes feature natural stone benchtops, custom linen couches, and wool rugs that require pH-neutral products and careful fabric inspection.',
     recommendedServiceSlugs: [
-      'house-cleaning-melbourne',
+      'couch-cleaning-melbourne',
+      'rug-cleaning-melbourne',
       'sofa-cleaning-melbourne',
       'carpet-cleaning-melbourne',
-      'commercial-cleaning-melbourne',
     ],
     faqs: [
       {
-        q: 'Are your cleaning products safe for stone and marble benchtops?',
-        a: 'Yes, we avoid harsh acidic cleaners on natural stone surfaces and use appropriate neutral solutions.',
+        q: 'Are your cleaning products safe for wool rugs and linen couches?',
+        a: 'Yes, we avoid harsh solutions on natural fibres and use appropriate pH-balanced products tailored to the material.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services South Yarra (3141) | ShineCraft',
     seoDescription:
-      'Premium residential, sofa, carpet, and commercial cleaning in South Yarra 3141 by ShineCraft.',
+      'Tailored couch, rug, sofa, and carpet cleaning in South Yarra 3141 by ShineCraft.',
     lat: '-37.838900',
     lng: '144.992300',
   },
@@ -627,25 +604,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3053',
     region: 'Inner North',
     introText:
-      'ShineCraft provides terrace house cleaning, student-lease vacate cleans, and consulting suite upkeep across Carlton (3053).',
+      'ShineCraft provides terrace house cleaning, couch and rug refreshes, and mattress sanitisation across Carlton (3053).',
     propertyConsiderations:
-      'Carlton terraces and Lygon Street upper-level apartments combine compact layouts with high-traffic staircases and hallways.',
+      'Carlton terraces and Lygon Street upper-level apartments combine compact layouts with high-traffic staircases, hallway carpets, and compact living room seating.',
     recommendedServiceSlugs: [
-      'end-of-lease-cleaning-melbourne',
-      'deep-cleaning-melbourne',
+      'couch-cleaning-melbourne',
       'mattress-cleaning-melbourne',
+      'carpet-cleaning-melbourne',
       'house-cleaning-melbourne',
     ],
     faqs: [
       {
-        q: 'Do you clean shared apartments and terraces at end of lease in Carlton?',
-        a: 'Yes, we quote based on total bedrooms, bathrooms, and any carpet steam cleaning requirements.',
+        q: 'Can you clean mattresses, rugs, and couches in terrace homes in Carlton?',
+        a: 'Yes, we quote based on room count, piece size, and parking access notes provided in your request.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services Carlton (3053) | ShineCraft',
     seoDescription:
-      'End of lease, deep, mattress, and home cleaning in Carlton 3053. Request a free quote from ShineCraft.',
+      'Couch, mattress, carpet, and home cleaning in Carlton 3053. Request a free quote from ShineCraft.',
     lat: '-37.800100',
     lng: '144.967200',
   },
@@ -655,12 +632,12 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3056',
     region: 'Inner North',
     introText:
-      'Covering Brunswick (3056) homes, townhouses, and Sydney Road studios with reliable regular cleaning, deep resets, and carpet care.',
+      'Covering Brunswick (3056) homes, townhouses, and Sydney Road studios with reliable house cleaning, rug care, and carpet extraction.',
     propertyConsiderations:
-      'Brunswick residences range from older weatherboard cottages to modern multi-level townhouses where regular dust control and bathroom descaling keep living spaces bright.',
+      'Brunswick residences range from older weatherboard cottages to modern multi-level townhouses where regular dust control, area rug care, and couch refreshes keep living spaces bright.',
     recommendedServiceSlugs: [
       'house-cleaning-melbourne',
-      'deep-cleaning-melbourne',
+      'rug-cleaning-melbourne',
       'carpet-cleaning-melbourne',
       'move-in-cleaning-melbourne',
     ],
@@ -673,7 +650,7 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     isPublished: true,
     seoTitle: 'Cleaning Services Brunswick (3056) | ShineCraft',
     seoDescription:
-      'Residential house, deep, move-in, and carpet cleaning in Brunswick 3056 by ShineCraft.',
+      'House, rug, move-in, and carpet cleaning in Brunswick 3056 by ShineCraft.',
     lat: '-37.767600',
     lng: '144.961600',
   },
@@ -683,25 +660,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3011',
     region: 'Inner West',
     introText:
-      'ShineCraft supports Footscray (3011) homes, riverfront apartments, and local businesses with clear quotations and thorough cleaning.',
+      'ShineCraft supports Footscray (3011) homes, riverfront apartments, and studios with clear quotations and thorough interior cleaning.',
     propertyConsiderations:
-      'Expanding apartment developments and established family homes in Footscray benefit from flexible move-in, vacate, and regular upkeep options.',
+      'Expanding apartment developments and established family homes in Footscray benefit from flexible move-in, couch, rug, and regular upkeep options.',
     recommendedServiceSlugs: [
-      'end-of-lease-cleaning-melbourne',
       'move-in-cleaning-melbourne',
+      'couch-cleaning-melbourne',
       'house-cleaning-melbourne',
-      'commercial-cleaning-melbourne',
+      'carpet-cleaning-melbourne',
     ],
     faqs: [
       {
         q: 'Do you cover Footscray and surrounding inner-west streets?',
-        a: 'Yes, postcode 3011 is supported for both residential and commercial quotation enquiries.',
+        a: 'Yes, postcode 3011 is supported across all active ShineCraft cleaning services.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services Footscray (3011) | ShineCraft',
     seoDescription:
-      'Professional home, end-of-lease, move-in, and commercial cleaning in Footscray 3011. Request a quote from ShineCraft.',
+      'Professional home, move-in, couch, and carpet cleaning in Footscray 3011. Request a quote from ShineCraft.',
     lat: '-37.799000',
     lng: '144.900000',
   },
@@ -711,25 +688,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3072',
     region: 'Inner North',
     introText:
-      'Serving family homes, townhouses, and commercial workspaces across Preston (3072) with tailored house, carpet, and deep cleaning.',
+      'Serving family homes, townhouses, and studios across Preston (3072) with tailored carpet, couch, rug, and upholstery cleaning.',
     propertyConsiderations:
-      'Larger family homes and backyard-connected living rooms in Preston often require durable carpet extraction and thorough floor care.',
+      'Larger family homes and backyard-connected living rooms in Preston often require durable carpet extraction, rug refreshing, and thorough floor care.',
     recommendedServiceSlugs: [
       'house-cleaning-melbourne',
       'carpet-cleaning-melbourne',
-      'upholstery-cleaning-melbourne',
-      'deep-cleaning-melbourne',
+      'couch-cleaning-melbourne',
+      'rug-cleaning-melbourne',
     ],
     faqs: [
       {
-        q: 'Can you clean carpets and lounges in the same Preston visit?',
+        q: 'Can you clean carpets, rugs, and couches in the same Preston visit?',
         a: 'Yes, select multiple services on Step 1 of our quote form for a combined quotation.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services Preston (3072) | ShineCraft',
     seoDescription:
-      'Family house cleaning, carpet extraction, and upholstery care in Preston 3072 by ShineCraft.',
+      'Family house cleaning, carpet extraction, couch, and rug care in Preston 3072 by ShineCraft.',
     lat: '-37.743300',
     lng: '145.008200',
   },
@@ -739,25 +716,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3186',
     region: 'Bayside',
     introText:
-      'ShineCraft provides refined residential house cleaning, window care, and wool carpet maintenance for Brighton (3186) properties.',
+      'ShineCraft provides refined house cleaning, window care, wool rug cleaning, and carpet maintenance for Brighton (3186) properties.',
     propertyConsiderations:
       'Coastal air in Brighton calls for frequent interior and accessible exterior glass care alongside gentle cleaning for fine timber, stone, and upholstery.',
     recommendedServiceSlugs: [
       'house-cleaning-melbourne',
       'window-cleaning-melbourne',
-      'sofa-cleaning-melbourne',
+      'rug-cleaning-melbourne',
       'carpet-cleaning-melbourne',
     ],
     faqs: [
       {
-        q: 'Do you offer weekly residential maintenance in Brighton?',
-        a: 'Yes, submit your bedroom/bathroom count and preferred weekday to receive a recurring cleaning quote.',
+        q: 'Do you offer weekly upkeep and window cleaning in Brighton?',
+        a: 'Yes, submit your bedroom/bathroom count and preferred weekday to receive a tailored cleaning quote.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services Brighton (3186) | ShineCraft',
     seoDescription:
-      'Trusted house, window, sofa, and carpet cleaning in Brighton 3186. Request a tailored quote from ShineCraft.',
+      'Trusted house, window, rug, sofa, and carpet cleaning in Brighton 3186. Request a tailored quote from ShineCraft.',
     lat: '-37.905600',
     lng: '144.996100',
   },
@@ -767,25 +744,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3065',
     region: 'Inner North',
     introText:
-      'Supporting Fitzroy (3065) terraces, creative studios, and retail spaces along Brunswick and Gertrude Streets with detail-oriented cleaning.',
+      'Supporting Fitzroy (3065) terraces, apartments, and studios along Brunswick and Gertrude Streets with detail-oriented cleaning.',
     propertyConsiderations:
-      'Heritage terraces and creative commercial spaces in Fitzroy benefit from careful dusting around timber joinery, skylights, and mixed flooring.',
+      'Heritage terraces and creative studio spaces in Fitzroy benefit from careful dusting around timber joinery, skylights, woven rugs, and mixed flooring.',
     recommendedServiceSlugs: [
-      'commercial-cleaning-melbourne',
+      'rug-cleaning-melbourne',
+      'couch-cleaning-melbourne',
       'house-cleaning-melbourne',
-      'deep-cleaning-melbourne',
       'window-cleaning-melbourne',
     ],
     faqs: [
       {
-        q: 'Do you clean boutique retail stores and studios in Fitzroy?',
-        a: 'Yes, choose Commercial Cleaning in our quote tool and specify your approximate floor area.',
+        q: 'Do you clean terraces, rugs, and couches in Fitzroy?',
+        a: 'Yes, select your preferred services in our online quote tool and share access or parking details.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services Fitzroy (3065) | ShineCraft',
     seoDescription:
-      'Residential terrace, studio, retail, and deep cleaning in Fitzroy 3065 by ShineCraft.',
+      'Terrace, studio, rug, couch, and window cleaning in Fitzroy 3065 by ShineCraft.',
     lat: '-37.798400',
     lng: '144.978600',
   },
@@ -795,9 +772,9 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3122',
     region: 'Inner East',
     introText:
-      'ShineCraft serves Hawthorn (3122) family residences, apartments, and Glenferrie Road commercial suites with reliable, detail-led cleaning.',
+      'ShineCraft serves Hawthorn (3122) family residences, apartments, and local consulting suites with reliable, detail-led cleaning.',
     propertyConsiderations:
-      'Period homes and multi-bedroom properties in Hawthorn often pair deep kitchen/bathroom resets with annual carpet and upholstery care.',
+      'Period homes and multi-bedroom properties in Hawthorn often pair move-in kitchen/bathroom preparations with annual carpet, rug, and upholstery care.',
     recommendedServiceSlugs: [
       'house-cleaning-melbourne',
       'carpet-cleaning-melbourne',
@@ -823,13 +800,13 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3181',
     region: 'Inner South',
     introText:
-      'Covering Prahran (3181) apartments, townhouses, and Chapel Street retail/office spaces with responsive home and commercial cleaning.',
+      'Covering Prahran (3181) apartments, townhouses, and Chapel Street workspaces with responsive couch, rug, sofa, and office cleaning.',
     propertyConsiderations:
-      'Busy inner-south living means end-of-lease turnarounds, lounge refreshes, and flexible after-hours commercial schedules are frequently in demand.',
+      'Busy inner-south living means couch refreshes, rug cleaning, sofa detailing, and flexible office schedules are frequently in demand.',
     recommendedServiceSlugs: [
-      'end-of-lease-cleaning-melbourne',
+      'couch-cleaning-melbourne',
+      'rug-cleaning-melbourne',
       'sofa-cleaning-melbourne',
-      'commercial-cleaning-melbourne',
       'office-cleaning-melbourne',
     ],
     faqs: [
@@ -841,7 +818,7 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     isPublished: true,
     seoTitle: 'Cleaning Services Prahran (3181) | ShineCraft',
     seoDescription:
-      'End of lease, sofa, commercial, and office cleaning in Prahran 3181. Request a free quote from ShineCraft.',
+      'Couch, rug, sofa, and office cleaning in Prahran 3181. Request a free quote from ShineCraft.',
     lat: '-37.850500',
     lng: '144.996300',
   },
@@ -851,25 +828,25 @@ export const INITIAL_LOCATIONS: SeedLocation[] = [
     postcode: '3040',
     region: 'North West',
     introText:
-      'ShineCraft delivers thorough residential house cleaning, mattress sanitisation, and carpet cleaning across Essendon (3040).',
+      'ShineCraft delivers thorough house cleaning, mattress sanitisation, rug cleaning, and carpet cleaning across Essendon (3040).',
     propertyConsiderations:
-      'Spacious family homes and multi-room residences in Essendon benefit from structured recurring cleans and seasonal deep cleaning packages.',
+      'Spacious family homes and multi-room residences in Essendon benefit from structured recurring cleans alongside mattress, carpet, and area rug care.',
     recommendedServiceSlugs: [
       'house-cleaning-melbourne',
       'mattress-cleaning-melbourne',
       'carpet-cleaning-melbourne',
-      'deep-cleaning-melbourne',
+      'rug-cleaning-melbourne',
     ],
     faqs: [
       {
         q: 'Do you cover Essendon and nearby 3040 streets?',
-        a: 'Yes, Essendon (3040) is covered for residential, carpet, upholstery, and move-in cleaning quotes.',
+        a: 'Yes, Essendon (3040) is covered for house, carpet, rug, couch, upholstery, and move-in cleaning quotes.',
       },
     ],
     isPublished: true,
     seoTitle: 'Cleaning Services Essendon (3040) | ShineCraft',
     seoDescription:
-      'Professional house, carpet, mattress, and deep cleaning in Essendon 3040 by ShineCraft.',
+      'Professional house, carpet, rug, and mattress cleaning in Essendon 3040 by ShineCraft.',
     lat: '-37.752400',
     lng: '144.915400',
   },

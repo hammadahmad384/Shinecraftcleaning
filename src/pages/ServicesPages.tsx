@@ -4,30 +4,26 @@ import { ArrowRight, Check, ChevronDown, ChevronRight, Search, X } from 'lucide-
 import { useSite } from '../context/SiteContext';
 import { SeoHead } from '../components/SeoHead';
 import { SafeImage } from '../components/SafeImage';
-import { COMMERCIAL_OFFICE_IMAGE, HERO_INTERIOR_IMAGE } from '../data/imageAssets';
+import { HERO_INTERIOR_IMAGE } from '../data/imageAssets';
 import { trackEvent } from '../utils/analytics';
 import { buildServiceKeywords, buildServiceSchemaData } from '../utils/seoHelpers';
-import {
-  filterServicesByQueryAndCategory,
-  type ServiceCategoryFilter,
-} from '../utils/serviceFilter';
+import { filterServicesByQueryAndCategory } from '../utils/serviceFilter';
 
 export function AllServicesPage() {
   const { services } = useSite();
-  const [filter, setFilter] = useState<ServiceCategoryFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filtered = filterServicesByQueryAndCategory(services, filter, searchQuery);
-  const hasActiveFilters = filter !== 'all' || searchQuery.trim().length > 0;
+  const filtered = filterServicesByQueryAndCategory(services, 'all', searchQuery);
+  const hasActiveSearch = searchQuery.trim().length > 0;
 
   return (
     <>
       <SeoHead
         title="All Cleaning Services Melbourne | ShineCraft"
-        description="Explore residential, commercial, carpet, sofa, upholstery, mattress, end-of-lease, office, and window cleaning services by ShineCraft in Melbourne."
+        description="Explore carpet, couch, rug, sofa, upholstery, mattress, house, office, and window cleaning services by ShineCraft in Melbourne."
         image={HERO_INTERIOR_IMAGE}
         imageAlt="ShineCraft Melbourne cleaning service catalogue"
-        keywords="Melbourne cleaning services, residential cleaning, commercial cleaning, carpet cleaning, end of lease cleaning, ShineCraft"
+        keywords="Melbourne cleaning services, carpet cleaning, couch cleaning, rug cleaning, sofa cleaning, upholstery cleaning, ShineCraft"
       />
       <section className="bg-brand text-[#F8FAFC] py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -45,25 +41,14 @@ export function AllServicesPage() {
       </section>
 
       <section className="py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-white/65 backdrop-blur-xl rounded-xl border border-white/90 ring-1 ring-brand/[0.07] shadow-[0_10px_28px_-16px_rgba(16,29,50,0.12)] self-start">
-            {(['all', 'residential', 'commercial', 'specialist'] as const).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold capitalize cursor-pointer transition-all duration-200 whitespace-nowrap ${
-                  filter === cat
-                    ? 'bg-brand text-white shadow-sm'
-                    : 'text-[#475569] hover:text-brand hover:bg-white/70'
-                }`}
-              >
-                {cat === 'all' ? 'All Services' : cat}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p className="text-sm font-medium text-[#475569]">
+            Showing <span className="font-semibold text-brand">{filtered.length}</span> of{' '}
+            {services.length} Melbourne services
+            {hasActiveSearch ? ` for “${searchQuery.trim()}”` : ''}
+          </p>
 
-          <div className="relative w-full lg:w-96">
+          <div className="relative w-full sm:w-96">
             <Search
               className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10"
               aria-hidden="true"
@@ -72,7 +57,7 @@ export function AllServicesPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search services (carpet, bond, sofa, office)..."
+              placeholder="Search services (carpet, couch, rug, sofa)..."
               aria-label="Search cleaning services"
               className="w-full pl-10 pr-10 py-2.5 text-sm text-brand placeholder:text-[#64748B] bg-white/75 backdrop-blur-xl rounded-xl border border-white/90 ring-1 ring-brand/[0.08] shadow-[0_10px_28px_-16px_rgba(16,29,50,0.12)] focus:outline-none focus:ring-2 focus:ring-[#3B828C]/50 transition-all"
             />
@@ -89,41 +74,18 @@ export function AllServicesPage() {
           </div>
         </div>
 
-        {hasActiveFilters && (
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
-            <p>
-              Showing <span className="font-semibold text-brand">{filtered.length}</span> of{' '}
-              {services.length} services
-              {searchQuery.trim() ? ` for “${searchQuery.trim()}”` : ''}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setFilter('all');
-                setSearchQuery('');
-              }}
-              className="font-semibold text-[#3B828C] hover:text-brand cursor-pointer transition-colors"
-            >
-              Reset filters
-            </button>
-          </div>
-        )}
-
         {filtered.length === 0 ? (
           <div className="bg-white/72 backdrop-blur-xl rounded-2xl border border-white/90 ring-1 ring-brand/[0.07] shadow-[0_14px_38px_-20px_rgba(16,29,50,0.14)] p-10 text-center space-y-4">
             <h2 className="font-display text-xl font-bold text-brand">
               No matching cleaning services found
             </h2>
             <p className="text-sm text-[#475569] max-w-md mx-auto">
-              Try a broader keyword like carpet, kitchen, vacate, upholstery, or office, or clear
-              your current filters to view the full catalogue.
+              Try a broader keyword like carpet, couch, rug, sofa, upholstery, or window, or clear
+              your search to view the full catalogue.
             </p>
             <button
               type="button"
-              onClick={() => {
-                setFilter('all');
-                setSearchQuery('');
-              }}
+              onClick={() => setSearchQuery('')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-surface cursor-pointer transition-colors"
             >
               Show All Services
@@ -145,8 +107,8 @@ export function AllServicesPage() {
                     />
                   </div>
                   <div className="p-6 space-y-2">
-                    <p className="text-xs text-[#64748B] capitalize">
-                      {svc.category} · Melbourne
+                    <p className="text-xs text-[#64748B]">
+                      ShineCraft · Melbourne
                     </p>
                     <h2 className="font-display text-xl font-bold text-brand group-hover:text-[#3B828C] transition-colors">
                       {svc.title}
@@ -174,168 +136,6 @@ export function AllServicesPage() {
             ))}
           </div>
         )}
-      </section>
-    </>
-  );
-}
-
-export function ResidentialCleaningPage() {
-  const { services } = useSite();
-  const residential = services.filter(
-    (s) => s.category === 'residential' || s.category === 'specialist'
-  );
-
-  return (
-    <>
-      <SeoHead
-        title="Residential Cleaning Melbourne | Homes & Apartments | ShineCraft"
-        description="House cleaning, apartment upkeep, end of lease cleaning, move-in cleaning, carpet, sofa, and mattress care across Melbourne."
-        image={HERO_INTERIOR_IMAGE}
-        imageAlt="Clean modern Melbourne residential living space by ShineCraft"
-        keywords="residential cleaning Melbourne, house cleaning, apartment cleaning, end of lease cleaning, ShineCraft"
-      />
-      <section className="bg-brand text-[#F8FAFC] py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <p className="text-sm font-medium text-[#94E2E0]">
-              Residential Cleaning · Melbourne
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white text-balance">
-              Thoughtful Care for Melbourne Homes &amp; Apartments
-            </h1>
-            <p className="text-base text-[#CBD5E1] leading-relaxed max-w-2xl">
-              From weekly household maintenance and seasonal deep resets to vacate inspections and
-              pre-move-in sanitisation, ShineCraft keeps residential living spaces calm and fresh.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Link
-                to="/request-a-quote"
-                className="px-6 py-3 rounded-lg bg-white text-brand text-sm font-semibold hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
-              >
-                Request Residential Quote
-              </Link>
-              <Link
-                to="/pricing"
-                className="px-6 py-3 rounded-lg bg-white/10 backdrop-blur-sm border border-white/25 text-white text-sm font-semibold hover:bg-white/20 transition-colors whitespace-nowrap"
-              >
-                View Quotation Guide
-              </Link>
-            </div>
-          </div>
-          <div className="lg:col-span-5 aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-            <SafeImage
-              src={HERO_INTERIOR_IMAGE}
-              alt="Clean modern Melbourne residential living space"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand">
-          Residential &amp; Specialist Home Services
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {residential.map((svc) => (
-            <Link
-              key={svc.id}
-              to={`/services/${svc.slug}`}
-              className="group bg-white/72 backdrop-blur-xl p-6 rounded-2xl border border-white/90 ring-1 ring-brand/[0.07] shadow-[0_14px_34px_-20px_rgba(16,29,50,0.12)] hover:bg-white/90 hover:ring-brand/15 hover:-translate-y-0.5 hover:shadow-[0_20px_42px_-22px_rgba(16,29,50,0.18)] transition-all duration-300 ease-editorial flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-2">
-                <h3 className="font-display text-lg font-bold text-brand group-hover:text-[#3B828C] transition-colors">
-                  {svc.title}
-                </h3>
-                <p className="text-sm text-brand/75 leading-relaxed">{svc.shortDescription}</p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-                <span>View inclusions</span>
-                <ArrowRight className="w-4 h-4 text-[#3B828C] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-}
-
-export function CommercialCleaningPage() {
-  const { services } = useSite();
-  const commercial = services.filter((s) => s.category === 'commercial' || s.slug === 'window-cleaning-melbourne' || s.slug === 'carpet-cleaning-melbourne');
-
-  return (
-    <>
-      <SeoHead
-        title="Commercial & Office Cleaning Melbourne | ShineCraft"
-        description="Structured office, retail, strata, and property management cleaning services across Melbourne."
-        image={COMMERCIAL_OFFICE_IMAGE}
-        imageAlt="Clean modern Melbourne commercial office reception and boardroom by ShineCraft"
-        keywords="commercial cleaning Melbourne, office cleaning Melbourne, retail cleaning, strata cleaning, ShineCraft"
-      />
-      <section className="bg-brand text-[#F8FAFC] py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <p className="text-sm font-medium text-[#94E2E0]">
-              Commercial &amp; Property Partners · Melbourne
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white text-balance">
-              Dependable Cleaning for Workplaces &amp; Managed Properties
-            </h1>
-            <p className="text-base text-[#CBD5E1] leading-relaxed max-w-2xl">
-              We partner with Melbourne offices, retail storefronts, and real estate agencies to
-              maintain consistent presentation across every scheduled visit.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Link
-                to="/request-a-quote?service=commercial-cleaning-melbourne"
-                className="px-6 py-3 rounded-lg bg-white text-brand text-sm font-semibold hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
-              >
-                Request Commercial Quote
-              </Link>
-              <Link
-                to="/contact"
-                className="px-6 py-3 rounded-lg bg-white/10 backdrop-blur-sm border border-white/25 text-white text-sm font-semibold hover:bg-white/20 transition-colors whitespace-nowrap"
-              >
-                Partner / Portfolio Enquiry
-              </Link>
-            </div>
-          </div>
-          <div className="lg:col-span-5 aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-            <SafeImage
-              src={COMMERCIAL_OFFICE_IMAGE}
-              alt="Clean modern Melbourne commercial office reception and boardroom"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand">
-          Commercial, Office &amp; Partner Services
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {commercial.map((svc) => (
-            <Link
-              key={svc.id}
-              to={`/services/${svc.slug}`}
-              className="group bg-white/72 backdrop-blur-xl p-6 rounded-2xl border border-white/90 ring-1 ring-brand/[0.07] shadow-[0_14px_34px_-20px_rgba(16,29,50,0.12)] hover:bg-white/90 hover:ring-brand/15 hover:-translate-y-0.5 hover:shadow-[0_20px_42px_-22px_rgba(16,29,50,0.18)] transition-all duration-300 ease-editorial flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-2">
-                <h3 className="font-display text-lg font-bold text-brand group-hover:text-[#3B828C] transition-colors">
-                  {svc.title}
-                </h3>
-                <p className="text-sm text-brand/75 leading-relaxed">{svc.shortDescription}</p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-                <span>Explore scope</span>
-                <ArrowRight className="w-4 h-4 text-[#3B828C] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
-        </div>
       </section>
     </>
   );
@@ -421,8 +221,8 @@ export function ServiceDetailPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <p className="text-sm font-medium text-[#94E2E0] capitalize">
-                {service.category} Cleaning · Melbourne
+              <p className="text-sm font-medium text-[#94E2E0]">
+                ShineCraft Specialist Care · Melbourne
               </p>
               <h1 className="font-display text-3xl sm:text-5xl font-bold text-white text-balance">
                 {service.title}

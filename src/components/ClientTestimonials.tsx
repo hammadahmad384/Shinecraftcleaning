@@ -193,11 +193,11 @@ export function ClientTestimonials() {
                   Written Scope &amp; Accountability
                 </h3>
                 <p className="text-sm text-brand/75 leading-relaxed">
-                  Every home clean, bond vacate, and commercial site includes a clear written AUD scope and checklist reviewed prior to arrival.
+                  Every carpet, couch, rug, and home service includes a clear written AUD scope and checklist reviewed prior to arrival.
                 </p>
               </div>
               <p className="text-xs font-medium text-[#475569] pt-3 border-t border-[#CBD5E1]/50">
-                Residential, vacate &amp; commercial Melbourne
+                Melbourne specialist cleaning
               </p>
             </article>
 

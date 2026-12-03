@@ -152,8 +152,6 @@ app.get('/sitemap.xml', async (req, res) => {
       '/',
       '/about',
       '/services',
-      '/residential-cleaning',
-      '/commercial-cleaning',
       '/pricing',
       '/locations',
       '/request-a-quote',
@@ -1060,7 +1058,7 @@ app.post('/api/admin/locations', requireAdmin, async (req: AuthRequest, res) => 
         region: String(body.region || 'Melbourne Metro'),
         introText: String(
           body.introText ||
-            `ShineCraft provides tailored residential and commercial cleaning across ${suburb} (${postcode}).`
+            `ShineCraft provides tailored carpet, couch, rug, upholstery, and property cleaning across ${suburb} (${postcode}).`
         ),
         propertyConsiderations: String(
           body.propertyConsiderations ||
@@ -1068,13 +1066,13 @@ app.post('/api/admin/locations', requireAdmin, async (req: AuthRequest, res) => 
         ),
         recommendedServiceSlugs: Array.isArray(body.recommendedServiceSlugs)
           ? body.recommendedServiceSlugs
-          : ['house-cleaning-melbourne', 'carpet-cleaning-melbourne', 'end-of-lease-cleaning-melbourne'],
+          : ['carpet-cleaning-melbourne', 'couch-cleaning-melbourne', 'rug-cleaning-melbourne'],
         faqs: Array.isArray(body.faqs) ? body.faqs : [],
         isPublished: body.isPublished !== false,
         seoTitle: String(body.seoTitle || `Cleaning Services ${suburb} (${postcode}) | ShineCraft`),
         seoDescription: String(
           body.seoDescription ||
-            `Professional residential and commercial cleaning in ${suburb} ${postcode}. Request a quote from ShineCraft.`
+            `Professional carpet, couch, rug, and home cleaning in ${suburb} ${postcode}. Request a quote from ShineCraft.`
         ),
       })
       .returning();

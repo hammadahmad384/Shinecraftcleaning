@@ -24,8 +24,7 @@ export function Footer() {
             <ShineCraftLogo variant="light" size="md" />
             <p className="text-sm text-[#CBD5E1] leading-relaxed">
               {businessSettings?.tagline || 'A Cleaner Space. A Brighter Life.'} Professional
-              residential, commercial, carpet, upholstery, and end-of-lease cleaning across
-              Melbourne, Victoria.
+              carpet, couch, rug, upholstery, and property cleaning across Melbourne, Victoria.
             </p>
             <div className="text-xs text-[#94A3B8] space-y-1">
               <p>Region: Melbourne, Victoria, Australia</p>

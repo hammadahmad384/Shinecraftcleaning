@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
-  Check,
   ChevronDown,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
@@ -18,11 +17,7 @@ import { SafeImage } from '../components/SafeImage';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { MelbourneCoverageMap } from '../components/MelbourneCoverageMap';
 import { ClientTestimonials } from '../components/ClientTestimonials';
-import {
-  COMMERCIAL_OFFICE_IMAGE,
-  HERO_INTERIOR_IMAGE,
-  RESIDENTIAL_KITCHEN_IMAGE,
-} from '../data/imageAssets';
+import { HERO_INTERIOR_IMAGE } from '../data/imageAssets';
 
 const HOME_FAQS = [
   {
@@ -34,8 +29,8 @@ const HOME_FAQS = [
     a: 'All online submissions are initially treated as quotation requests. Once you approve our written quotation, our coordinator confirms your appointment slot.',
   },
   {
-    q: 'Do you cover both residential homes and commercial workplaces?',
-    a: 'Yes. ShineCraft supports Melbourne houses, apartments, end-of-lease vacates, offices, retail showrooms, and strata common areas.',
+    q: 'What surfaces and furnishings does ShineCraft clean?',
+    a: 'ShineCraft provides tailored carpet, couch, rug, sofa, upholstery, mattress, window, house, office, and move-in cleaning across Melbourne suburbs.',
   },
   {
     q: 'What is your cancellation or rescheduling policy?',
@@ -54,7 +49,7 @@ export function HomePage() {
     '@type': 'LocalBusiness',
     name: businessSettings?.businessName || 'ShineCraft',
     description:
-      'Professional residential, commercial, carpet, upholstery, and end-of-lease cleaning services across Melbourne, Victoria.',
+      'Professional carpet, couch, rug, sofa, upholstery, mattress, window, and property cleaning services across Melbourne, Victoria.',
     areaServed: {
       '@type': 'City',
       name: 'Melbourne',
@@ -81,11 +76,11 @@ export function HomePage() {
     <>
       <SeoHead
         title="ShineCraft"
-        description="A Cleaner Space. A Brighter Life. Professional cleaning solutions for homes, businesses and properties across Melbourne."
+        description="A Cleaner Space. A Brighter Life. Professional carpet, couch, rug, upholstery, and property cleaning across Melbourne."
         schemaData={localBusinessSchema}
       />
 
-      {/* Signature First-Visit 3D Dusty-Glass Clean Reveal (code-split) */}
+      {/* Signature First-Visit Dusty-Glass Clean Reveal (code-split) */}
       {shouldLoadReveal && (
         <Suspense fallback={null}>
           <LazyShineCraftCleanReveal enabled={revealEnabled} />
@@ -113,7 +108,7 @@ export function HomePage() {
             className="max-w-2xl space-y-6"
           >
             <p className="text-sm font-medium text-[#94E2E0] tracking-wide">
-              Melbourne, Victoria · Residential &amp; Commercial Care
+              Melbourne, Victoria · Specialist Interior &amp; Surface Care
             </p>
 
             <h1 className="font-display text-[clamp(2.35rem,4.2vw,3.75rem)] font-bold tracking-tight text-white text-balance leading-[1.06]">
@@ -121,7 +116,7 @@ export function HomePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-[#E2E8F0]/90 leading-relaxed max-w-xl">
-              Thoughtful residential, end-of-lease, upholstery, and commercial cleaning across
+              Thoughtful carpet, couch, rug, upholstery, and property cleaning across
               Melbourne—scoped clearly in AUD before work begins.
             </p>
 
@@ -143,8 +138,8 @@ export function HomePage() {
 
             <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-4 sm:gap-0 sm:divide-x sm:divide-white/15 text-xs text-[#CBD5E1]">
               <div className="sm:pr-5">
-                <p className="font-semibold text-white">{services.length || 11} Cleaning Specialties</p>
-                <p className="mt-0.5 text-[#CBD5E1]/80">Carpets, glass &amp; vacates</p>
+                <p className="font-semibold text-white">{services.length || 10} Cleaning Specialties</p>
+                <p className="mt-0.5 text-[#CBD5E1]/80">Carpets, couches, rugs &amp; glass</p>
               </div>
               <div className="sm:px-5">
                 <p className="font-semibold text-white">15+ Suburbs Active</p>
@@ -175,7 +170,7 @@ export function HomePage() {
               to="/services"
               className="text-sm font-semibold text-brand hover:text-[#3B828C] transition-colors whitespace-nowrap"
             >
-              View all {services.length || 11} services →
+              View all {services.length || 10} services →
             </Link>
           </div>
 
@@ -220,8 +215,8 @@ export function HomePage() {
                       }`}
                     >
                       <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs text-[#64748B] capitalize">
-                          <span>{svc.category}</span>
+                        <div className="flex items-center gap-2 text-xs text-[#64748B]">
+                          <span>ShineCraft</span>
                           <span aria-hidden="true">·</span>
                           <span>Melbourne</span>
                         </div>
@@ -258,24 +253,23 @@ export function HomePage() {
                 Consistent Standards Without Guesswork
               </h2>
               <p className="text-sm sm:text-base text-brand/75 leading-relaxed">
-                Every residential home, rental handover, and commercial site is scoped clearly
-                before work begins—combining surface-appropriate chemistry with straightforward
-                communication.
+                Every home, carpet, couch, and rug appointment is scoped clearly before work
+                begins—combining surface-appropriate chemistry with straightforward communication.
               </p>
             </div>
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
               {[
                 {
                   title: '01. Attention to Detail',
-                  body: 'Structured room-by-room checklists covering skirting boards, tracks, upholstery seams, and high-touch fixtures.',
+                  body: 'Structured checklists covering carpet traffic lanes, couch seams, rug fringes, and high-touch fixtures.',
                 },
                 {
                   title: '02. Surface-Safe Chemistry',
-                  body: 'Carefully matched products for wool carpets, honed stone benchtops, timber floors, and delicate fabrics.',
+                  body: 'Carefully matched products for wool carpets, area rugs, linen lounges, stone benchtops, and timber floors.',
                 },
                 {
                   title: '03. Flexible Scheduling',
-                  body: 'One-off cleans, weekly or fortnightly upkeep, vacate dates, and after-hours office windows.',
+                  body: 'One-off visits, weekly or fortnightly upkeep, pre-move-in bookings, and after-hours windows.',
                 },
                 {
                   title: '04. Transparent Quotations',
@@ -283,11 +277,11 @@ export function HomePage() {
                 },
                 {
                   title: '05. Combined Scope Visits',
-                  body: 'Bundle general cleaning, carpet extraction, lounge care, mattress sanitisation, and glass detailing.',
+                  body: 'Bundle carpet extraction, couch and rug care, mattress sanitisation, and glass detailing.',
                 },
                 {
-                  title: '06. Residential & Commercial',
-                  body: 'Built to serve Melbourne households, landlords, real estate agencies, and commercial workplaces.',
+                  title: '06. Tailored Melbourne Care',
+                  body: 'Designed for Melbourne houses, inner-city apartments, studios, and boutique offices.',
                 },
               ].map((item) => (
                 <div key={item.title} className="border-t border-[#B6C5D2]/50 pt-4 space-y-1.5">
@@ -311,116 +305,21 @@ export function HomePage() {
         >
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <p className="text-sm font-semibold text-[#475569]">
-              Visual Standard
+              Before &amp; After Transformation
             </p>
-            <h2 className="font-display text-3xl font-bold text-brand">
-              See the Difference a Deep Refresh Makes
+            <h2 className="font-display text-3xl font-bold text-brand text-balance">
+              One Space. Every Surface Restored.
             </h2>
+            <p className="text-sm sm:text-base text-brand/75">
+              Compare the same Melbourne living room before and after treatment—from
+              stained fabric couches and traffic-worn rugs to glass and timber floors.
+            </p>
           </div>
           <BeforeAfterSlider />
         </motion.div>
       </section>
 
-      {/* SECTION 6: RESIDENTIAL & COMMERCIAL ARCHITECTURAL SPLIT */}
-      <section className="py-16 lg:py-20 bg-white/55 backdrop-blur-sm border-y border-[#CBD5E1]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            <div className="rounded-2xl bg-white/75 backdrop-blur-xl border border-white/90 ring-1 ring-brand/[0.07] shadow-[0_16px_42px_-22px_rgba(16,29,50,0.14)] overflow-hidden flex flex-col justify-between">
-              <div className="aspect-[16/9] bg-brand overflow-hidden">
-                <SafeImage
-                  src={RESIDENTIAL_KITCHEN_IMAGE}
-                  alt="Spotless modern Melbourne terrace kitchen cleaned by ShineCraft"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="p-8 flex-1 flex flex-col justify-between gap-6">
-                <div className="space-y-4">
-                  <h2 className="font-display text-2xl font-bold text-brand">
-                    Residential Cleaning Solutions
-                  </h2>
-                  <p className="text-sm text-brand/75 leading-relaxed">
-                    Tailored care for Melbourne houses, apartments, rental vacates, and pre-occupancy
-                    move-in preparations.
-                  </p>
-                  <ul className="space-y-2 text-sm text-brand/85">
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#3B828C]" aria-hidden="true" />
-                      <span>Houses &amp; multi-storey residences</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#3B828C]" aria-hidden="true" />
-                      <span>High-rise apartments &amp; boutique units</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#3B828C]" aria-hidden="true" />
-                      <span>Rental properties &amp; end-of-lease inspections</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#3B828C]" aria-hidden="true" />
-                      <span>Move-in and move-out deep sanitisation</span>
-                    </li>
-                  </ul>
-                </div>
-                <Link
-                  to="/residential-cleaning"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-[#3B828C]"
-                >
-                  <span>Explore Residential Cleaning</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="rounded-2xl bg-gradient-to-br from-brand/96 to-brand-surface/95 backdrop-blur-xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_48px_-22px_rgba(9,20,35,0.45)] text-[#F5F8FA] overflow-hidden flex flex-col justify-between">
-              <div className="aspect-[16/9] bg-brand-deep overflow-hidden">
-                <SafeImage
-                  src={COMMERCIAL_OFFICE_IMAGE}
-                  alt="Spotless corporate office and commercial workspace in Melbourne"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="p-8 flex-1 flex flex-col justify-between gap-6">
-                <div className="space-y-4">
-                  <h2 className="font-display text-2xl font-bold text-white">
-                    Commercial &amp; Property Partner Solutions
-                  </h2>
-                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                    Structured cleaning scopes for offices, retail spaces, real estate portfolios,
-                    and property managers across Melbourne.
-                  </p>
-                  <ul className="space-y-2 text-sm text-[#F8FAFC]/90">
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
-                      <span>Corporate offices, studios &amp; consulting suites</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
-                      <span>Retail spaces, showrooms &amp; strata lobbies</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
-                      <span>Property managers &amp; real estate agencies</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
-                      <span>Scheduled after-hours &amp; recurring contracts</span>
-                    </li>
-                  </ul>
-                </div>
-                <Link
-                  to="/commercial-cleaning"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#CBD5E1]"
-                >
-                  <span>Explore Commercial Cleaning</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8: HOW IT WORKS */}
+      {/* SECTION 6: HOW IT WORKS */}
       <section className="py-16 lg:py-20 bg-white/55 backdrop-blur-sm border-y border-[#CBD5E1]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
@@ -433,11 +332,11 @@ export function HomePage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {[
-              { step: '01', title: 'Choose Your Cleaning Service', desc: 'Select residential, commercial, carpet, sofa, or vacate care.' },
+              { step: '01', title: 'Choose Your Cleaning Service', desc: 'Select carpet, couch, rug, sofa, upholstery, mattress, house, or window care.' },
               { step: '02', title: 'Submit Property Details', desc: 'Share room count, suburb postcode, and any specific priorities.' },
               { step: '03', title: 'Receive a Quotation', desc: 'Get a clear written quote in AUD reviewed by our coordinator.' },
               { step: '04', title: 'Confirm Your Appointment', desc: 'Approve your quote and lock in your preferred Melbourne time.' },
-              { step: '05', title: 'Enjoy Your Refreshed Property', desc: 'Walk back into a noticeably cleaner, calmer space.' },
+              { step: '05', title: 'Enjoy Your Refreshed Space', desc: 'Walk back into a noticeably cleaner, fresher living or work area.' },
             ].map((item) => (
               <div key={item.step} className="border-t-2 border-brand/15 pt-4 space-y-2">
                 <span className="font-mono-tabular text-xs font-bold text-[#64748B]">
@@ -451,7 +350,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 9: MELBOURNE SERVICE AREAS */}
+      {/* SECTION 7: MELBOURNE SERVICE AREAS */}
       <section className="py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -474,10 +373,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 10: CLIENT TESTIMONIALS */}
+      {/* SECTION 8: CLIENT TESTIMONIALS */}
       <ClientTestimonials />
 
-      {/* SECTION 11: FREQUENTLY ASKED QUESTIONS */}
+      {/* SECTION 9: FREQUENTLY ASKED QUESTIONS */}
       <section className="py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -530,7 +429,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 12: FINAL CTA */}
+      {/* SECTION 10: FINAL CTA */}
       <section className="relative overflow-hidden py-16 lg:py-20 bg-brand text-[#F8FAFC]">
         <div
           aria-hidden="true"
@@ -538,10 +437,10 @@ export function HomePage() {
         />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <p className="text-sm font-medium text-[#CBD5E1]">
-            Melbourne Residential &amp; Commercial
+            Melbourne, Victoria · Tailored Cleaning
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white text-balance">
-            Ready to Make Your Property Shine?
+            Ready to Make Your Space Shine?
           </h2>
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto">
             Submit your property details in minutes and receive a clear, tailored quotation from

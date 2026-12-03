@@ -38,8 +38,8 @@ interface VoiceAgentWidgetProps {
 
 const STARTER_PROMPTS = [
   'Do you cover Southbank 3006?',
-  "What's included in End of Lease cleaning?",
-  'Help me prepare a house clean quote',
+  "What's included in Couch & Rug cleaning?",
+  'Help me prepare a carpet clean quote',
 ];
 
 const BAR_COUNT = 12;

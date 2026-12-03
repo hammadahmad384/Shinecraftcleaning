@@ -114,7 +114,8 @@ export function buildLocationKeywords(
     `Cleaning services ${area.suburb}`,
     `${area.suburb} ${area.postcode} cleaning`,
     `ShineCraft ${area.suburb}`,
-    `End of lease cleaning ${area.suburb}`,
+    `Couch cleaning ${area.suburb}`,
+    `Rug cleaning ${area.suburb}`,
     `Carpet cleaning ${area.suburb}`,
     `${area.region} Melbourne cleaners`,
   ].join(', ');

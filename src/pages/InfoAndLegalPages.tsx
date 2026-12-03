@@ -13,8 +13,8 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About ShineCraft | Melbourne Residential & Commercial Cleaning"
-        description="Learn about ShineCraft’s approach to residential, commercial, carpet, upholstery, and vacate property cleaning across Melbourne, Victoria."
+        title="About ShineCraft | Melbourne Specialist Cleaning Services"
+        description="Learn about ShineCraft’s approach to carpet, couch, rug, upholstery, mattress, window, and property cleaning across Melbourne, Victoria."
       />
       <section className="bg-brand text-[#F8FAFC] py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -26,8 +26,8 @@ export function AboutPage() {
               A Cleaner Space. A Brighter Life.
             </h1>
             <p className="text-base text-[#CBD5E1] leading-relaxed">
-              ShineCraft delivers detail-oriented cleaning services across Melbourne for
-              homeowners, tenants, landlords, real estate agencies, and commercial workplaces.
+              ShineCraft delivers detail-oriented carpet, couch, rug, upholstery, and property
+              cleaning services across Melbourne for homeowners, apartments, and local offices.
             </p>
           </div>
           <div className="lg:col-span-5 aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
@@ -48,13 +48,12 @@ export function AboutPage() {
           <p className="text-sm sm:text-base text-brand/80 leading-relaxed">
             Every property has different materials, surfaces, and occupancy patterns. Rather than
             relying on one-size-fits-all shortcuts, ShineCraft assesses each job individually—matching
-            cleaning products and extraction tools to wool carpets, upholstered sofas, natural
-            stone, timber floors, and commercial workspaces.
+            cleaning products and extraction tools to wool carpets, area rugs, fabric couches,
+            natural stone, and timber floors.
           </p>
           <p className="text-sm sm:text-base text-brand/80 leading-relaxed">
             We issue clear written quotations in Australian Dollars (AUD) prior to confirming an
-            appointment, so residential clients and commercial managers know the exact scope from
-            the outset.
+            appointment, so every client knows the exact scope from the outset.
           </p>
         </div>
 
@@ -99,7 +98,7 @@ export function AboutPage() {
                 Start With a Clear Quotation
               </h3>
               <p className="text-sm text-brand/75">
-                Request an obligation-free quote for your home, rental vacate, or Melbourne office.
+                Request an obligation-free quote for your carpets, couch, rug, or Melbourne property.
               </p>
             </div>
             <Link
@@ -123,7 +122,7 @@ export function PricingPage() {
     <>
       <SeoHead
         title="Pricing & Packages | ShineCraft Cleaning Melbourne"
-        description="Transparent AUD quotation structure and configurable service pricing guides for residential and commercial cleaning across Melbourne."
+        description="Transparent AUD quotation structure and configurable service pricing guides for carpet, couch, rug, upholstery, and property cleaning across Melbourne."
       />
       <section className="bg-brand text-[#F8FAFC] py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -234,12 +233,12 @@ const ALL_FAQS = [
   {
     category: 'Quotations & Pricing',
     q: 'Are there lock-in contracts for weekly or fortnightly cleaning?',
-    a: 'No lock-in residential contracts are required. Recurring commercial schedules are agreed in writing based on your site needs.',
+    a: 'No lock-in contracts are required. Recurring schedules are agreed clearly in writing based on your preferences.',
   },
   {
     category: 'Booking & Scheduling',
-    q: 'How far in advance should I request an end of lease or deep clean?',
-    a: 'We recommend submitting your request at least 3–5 days ahead for vacate and deep cleans so we can reserve your preferred Melbourne arrival window.',
+    q: 'How far in advance should I request a carpet, couch, or rug clean?',
+    a: 'We recommend submitting your request at least 2–4 days ahead so we can reserve your preferred Melbourne arrival window.',
   },
   {
     category: 'Preparation',
@@ -347,7 +346,7 @@ export function LegalPolicyPage({
     <>
       <SeoHead
         title={`${titles[type]} | ShineCraft Melbourne`}
-        description={`${titles[type]} for ShineCraft residential and commercial cleaning services in Melbourne, Victoria, Australia.`}
+        description={`${titles[type]} for ShineCraft carpet, couch, rug, upholstery, and property cleaning services in Melbourne, Victoria, Australia.`}
       />
       <section className="bg-brand text-[#F5F8FA] py-14">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

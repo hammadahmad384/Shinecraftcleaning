@@ -7,8 +7,6 @@ export interface MobileNavLinkItem {
 export const MOBILE_NAV_LINKS: MobileNavLinkItem[] = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'All Services', matchPrefix: true },
-  { to: '/residential-cleaning', label: 'Residential Cleaning' },
-  { to: '/commercial-cleaning', label: 'Commercial Cleaning' },
   { to: '/pricing', label: 'Pricing & Packages' },
   { to: '/locations', label: 'Melbourne Locations', matchPrefix: true },
   { to: '/about', label: 'About Us' },

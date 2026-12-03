@@ -45,11 +45,11 @@ test('buildQuotePrefillUrl formats quote and booking routes safely', () => {
   assert.equal(
     buildQuotePrefillUrl({
       intent: 'quote',
-      serviceSlug: 'end-of-lease-cleaning-melbourne',
+      serviceSlug: 'couch-cleaning-melbourne',
       suburb: 'Southbank',
       postcode: '3006',
     }),
-    '/request-a-quote?service=end-of-lease-cleaning-melbourne&suburb=Southbank&postcode=3006'
+    '/request-a-quote?service=couch-cleaning-melbourne&suburb=Southbank&postcode=3006'
   );
   assert.equal(
     buildQuotePrefillUrl({
@@ -76,7 +76,7 @@ test('parseVoiceServerMessage validates known payloads and rejects malformed inp
       intent: 'quote',
       suburb: 'Richmond',
       postcode: '3121',
-      summary: 'End of Lease quote in Richmond 3121',
+      summary: 'Couch cleaning quote in Richmond 3121',
     })
   );
   assert.equal(prefill?.type, 'quote_prefill');
@@ -93,10 +93,10 @@ test('buildShineCraftVoiceSystemInstruction embeds live Melbourne services and A
     openingHours: { monday: '07:30 - 18:30' },
     services: [
       {
-        slug: 'house-cleaning-melbourne',
-        title: 'House Cleaning Melbourne',
-        category: 'residential',
-        shortDescription: 'Recurring and deep residential cleans.',
+        slug: 'rug-cleaning-melbourne',
+        title: 'Rug Cleaning Melbourne',
+        category: 'specialist',
+        shortDescription: 'Fibre-safe deep cleaning for wool and area rugs.',
       },
     ],
     locations: [
@@ -104,7 +104,7 @@ test('buildShineCraftVoiceSystemInstruction embeds live Melbourne services and A
     ],
     pricingRules: [
       {
-        ruleName: 'Residential Clean',
+        ruleName: 'Rug Cleaning',
         unitType: 'quotation',
         pricingNote: 'Custom quote based on bedrooms.',
         guideFromAud: null,
@@ -115,7 +115,7 @@ test('buildShineCraftVoiceSystemInstruction embeds live Melbourne services and A
   });
 
   assert.match(prompt, /ShineCraft/);
-  assert.match(prompt, /House Cleaning Melbourne/);
+  assert.match(prompt, /Rug Cleaning Melbourne/);
   assert.match(prompt, /Southbank \(3006, Inner City\)/);
   assert.match(prompt, /AUD/);
   assert.match(prompt, /03 9000 0000/);

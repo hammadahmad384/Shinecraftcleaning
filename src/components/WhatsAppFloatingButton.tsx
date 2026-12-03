@@ -7,11 +7,13 @@ import { buildWhatsAppQuoteUrl, resolveWhatsAppPhone } from '../utils/validation
 import { trackEvent } from '../utils/analytics';
 
 const QUICK_SERVICES = [
-  'House Cleaning',
-  'End of Lease Cleaning',
-  'Carpet & Upholstery',
-  'Commercial / Office',
+  'Carpet Cleaning',
+  'Couch Cleaning',
+  'Rug Cleaning',
+  'Sofa & Upholstery',
+  'Mattress Cleaning',
   'Window Cleaning',
+  'House Cleaning',
 ];
 
 function WhatsAppBrandIcon({ className = 'w-5 h-5' }: { className?: string }) {
